@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduPlatform - Sua Plataforma de Estudos</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .perspective-1000 { perspective: 1000px; }
+        .transform-style-3d { transform-style: preserve-3d; }
+        .backface-hidden { backface-visibility: hidden; }
+        .rotate-y-180 { transform: rotateY(180deg); }
+        .transition-transform { transition: transform 0.6s; }
+        .section { display: none; }
+        .section.active { display: block; }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans min-h-screen flex flex-col">
+
+    <!-- BARRA DE NAVEGAÇÃO -->
+    <nav class="bg-blue-600 text-white p-4 shadow-md">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-2xl font-bold cursor-pointer" onclick="navigate('home')">
+                <i class="fas fa-graduation-cap"></i> EduPlatform
+            </h1>
+            <ul class="flex space-x-6 items-center">
+                <li class="cursor-pointer hover:text-blue-200" onclick="navigate('home')">Início</li>
+                <li class="cursor-pointer hover:text-blue-200" onclick="navigate('flashcards')">Flashcards</li>
+                <li class="cursor-pointer hover:text-blue-200" onclick="navigate('friends')">Amigos</li>
+                <li class="cursor-pointer hover:text-blue-200" onclick="navigate('login')" id="nav-login">Login</li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="flex-grow container mx-auto p-6">
+
+        <!-- 1. TELA DE LOGIN -->
+        <section id="login" class="section">
+            <div class="max-w-md mx-auto bg-white p-8 rounded-lg shadow-md mt-10">
+                <h2 class="text-2xl font-bold mb-6 text-center text-gray-800">Entrar na Plataforma</h2>
+                <form onsubmit="handleLogin(event)">
+                    <div class="mb-4">
+                        <label class="block text-gray-700 mb-2">E-mail</label>
+                        <input type="email" required class="w-full p-2 border rounded" placeholder="aluno@email.com">
+                    </div>
+                    <div class="mb-6">
+                        <label class="block text-gray-700 mb-2">Senha</label>
+                        <input type="password" required class="w-full p-2 border rounded" placeholder="••••••••">
+                    </div>
+                    <button type="submit" class="w-full bg-blue-600 text-white p-2 rounded hover:bg-blue-700 font-bold">Entrar / Cadastrar</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- 2. TELA INICIAL (BUSCA) -->
+        <section id="home" class="section active text-center mt-20">
+            <h1 class="text-4xl font-bold text-gray-800 mb-4">O que vamos estudar hoje?</h1>
+            <p class="text-gray-600 mb-8">Busque por matérias para encontrar resumos, vídeos e simulados.</p>
+            <form onsubmit="handleSearch(event)" class="max-w-2xl mx-auto flex shadow-lg rounded-full overflow-hidden">
+                <input type="text" id="searchInput" class="w-full p-4 focus:outline-none text-lg" placeholder="Ex: Fotossíntese, Revolução Industrial, Funções..." required>
+                <button type="submit" class="bg-blue-600 text-white px-8 hover:bg-blue-700"><i class="fas fa-search text-xl"></i></button>
+            </form>
+        </section>
+
+        <!-- 3. RESULTADOS DA BUSCA (VÍDEOS E RESUMOS) -->
+        <section id="results" class="section mt-6">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
+                <h2 class="text-3xl font-bold text-gray-800">Resultados para: <span id="searchQueryDisplay" class="text-blue-600"></span></h2>
+                <button onclick="navigate('quiz')" class="bg-green-600 text-white px-6 py-2 rounded-lg font-bold hover:bg-green-700 shadow-md w-full md:w-auto">
+                    <i class="fas fa-pencil-alt"></i> Fazer Questões de Vestibular
+                </button>
+            </div>
+
+            <!-- ABAS -->
+            <div class="flex border-b mb-6">
+                <button onclick="switchTab('videos')" id="tab-videos" class="py-2 px-6 border-b-4 border-blue-600 font-bold text-blue-600">Vídeoaulas</button>
+                <button onclick="switchTab('resumos')" id="tab-resumos" class="py-2 px-6 border-b-4 border-transparent text-gray-500 hover:text-gray-800">Resumos</button>
+            </div>
+
+            <!-- ABA DE VÍDEOS -->
+            <div id="content-videos" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white rounded-lg shadow overflow-hidden">
+                    <div class="bg-gray-800 h-48 flex items-center justify-center relative cursor-pointer" onclick="alert('Iniciando vídeoaula fictícia...')">
+                        <i class="fas fa-play-circle text-5xl text-white opacity-80 hover:opacity-100"></i>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-2">Introdução e Conceitos Chave</h3>
+                        <p class="text-sm text-gray-600">Professor Especialista • 15min</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ABA DE RESUMOS -->
+            <div id="content-resumos" class="hidden bg-white p-6 rounded-lg shadow">
+                <h3 class="text-2xl font-bold mb-4" id="resumo-titulo">Resumo Completo</h3>
+                <p class="text-gray-700 leading-relaxed mb-4">
+                    Este espaço contém o resumo detalhado da matéria pesquisada. Focado nos pontos que mais caem nos vestibulares e no ENEM, facilitando uma revisão rápida e eficiente.
+                </p>
+                <ul class="list-disc pl-6 text-gray-700 space-y-2">
+                    <li><strong>Conceito Base:</strong> Definição principal do tópico pesquisado.</li>
+                    <li><strong>Regra Importante:</strong> Detalhe técnico que costuma ser pegadinha em exames.</li>
+                    <li><strong>Dica de Ouro:</strong> Como aplicar esse conhecimento de forma prática nas questões.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 4. QUESTÕES DE VESTIBULAR (QUIZ) -->
+        <section id="quiz" class="section mt-6">
+            <div class="max-w-3xl mx-auto bg-white p-8 rounded-lg shadow-md">
+                <div id="quiz-question-area">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-2xl font-bold text-gray-800">Questão de Vestibular</h2>
+                        <span class="bg-blue-100 text-blue-800 py-1 px-3 rounded-full text-sm font-bold">Simulado</span>
+                    </div>
+                    <p class="text-lg text-gray-700 mb-6 font-medium">Com base no assunto que você acabou de pesquisar, analise as alternativas abaixo e assinale a opção correta para a resolução do problema apresentado:</p>
+                    
+                    <div class="space-y-3 mb-6" id="quiz-options">
+                        <button class="w-full text-left p-4 border rounded hover:bg-blue-50" onclick="selectAnswer(this, false)">A) Alternativa incorreta. Contém uma afirmação falsa criada para confundir o candidato.</button>
+                        <button class="w-full text-left p-4 border rounded hover:bg-blue-50" onclick="selectAnswer(this, true)">B) GABARITO. Esta é a resposta correta e bem fundamentada.</button>
+                        <button class="w-full text-left p-4 border rounded hover:bg-blue-50" onclick="selectAnswer(this, false)">C) Alternativa incompleta. O conceito existe, mas não responde à pergunta.</button>
+                        <button class="w-full text-left p-4 border rounded hover:bg-blue-50" onclick="selectAnswer(this, false)">D) Distrator comum. Inverte causas e consequências para parecer certa.</button>
+                    </div>
+                    <button onclick="finishQuiz()" class="w-full bg-blue-600 text-white p-3 rounded-lg font-bold hover:bg-blue-700">Verificar Acertos</button>
+                </div>
+
+                <!-- Tela de Resultados do Quiz -->
+                <div id="quiz-result-area" class="hidden text-center">
+                    <h2 class="text-3xl font-bold mb-4 text-gray-800">Desempenho no Teste</h2>
+                    <div class="inline-block bg-gray-100 p-6 rounded-full mb-4 shadow-inner">
+                        <span class="text-5xl font-bold text-green-600" id="score-text">100%</span>
+                    </div>
+                    <p class="text-lg text-gray-600 mb-6">Você acertou <span id="correct-count">1</span> de 1 questão.</p>
+                    <button onclick="navigate('results')" class="bg-blue-600 text-white px-6 py-2 rounded font-bold hover:bg-blue-700">Voltar para o Conteúdo</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. SISTEMA DE FLASHCARDS -->
+        <section id="flashcards" class="section mt-6">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4 text-center">Flashcards de Memorização</h2>
+            <p class="text-gray-600 text-center mb-8">Clique no cartão para revelar a resposta. Force seu cérebro a lembrar!</p>
+            
+            <div class="max-w-md mx-auto relative perspective-1000 h-64 cursor-pointer" onclick="flipCard(this)">
+                <div class="w-full h-full relative transform-style-3d transition-transform duration-500" id="flashcard-inner">
+                    <!-- Frente do Card -->
+                    <div class="absolute w-full h-full bg-white border-2 border-blue-200 rounded-xl shadow-lg flex items-center justify-center p-6 backface-hidden">
+                        <h3 class="text-xl font-bold text-center text-gray-800">Qual é a principal estratégia para gabaritar questões difíceis no vestibular?</h3>
+                        <span class="absolute bottom-4 text-xs text-gray-400"><i class="fas fa-sync"></i> Clique para virar</span>
+                    </div>
+                    <!-- Verso do Card -->
+                    <div class="absolute w-full h-full bg-blue-600 text-white rounded-xl shadow-lg flex flex-col items-center justify-center p-6 backface-hidden rotate-y-180">
+                        <p class="text-lg font-medium text-center mb-6">Estudo ativo através de questões, revisões espaçadas via flashcards e correção rigorosa dos erros!</p>
+                        <div class="flex gap-4">
+                            <button class="bg-red-500 hover:bg-red-600 px-4 py-2 rounded font-bold shadow-md" onclick="event.stopPropagation(); alert('Marcar para revisar mais cedo!')">Errei ❌</button>
+                            <button class="bg-green-500 hover:bg-green-600 px-4 py-2 rounded font-bold shadow-md" onclick="event.stopPropagation(); alert('Ótimo! Próxima revisão adiada.')">Acertei  Acertou! ✅</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. SISTEMA DE AMIGOS -->
+        <section id="friends" class="section mt-6">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">Lista de Amigos de Estudo</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-2xl">
+                <!-- Amigo 1 -->
+                <div class="bg-white p-4 rounded-lg shadow flex items-center justify-between">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold">A</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800">Alexandre Oliveira</h4>
+                            <span class="text-xs text-green-500">● Estudando Agora</span>
+                        </div>
+                    </div>
+                    <button onclick="openChat('Alexandre Oliveira')" class="bg-blue-600 text-white px-4 py-2 rounded-full hover:bg-blue-700 text-sm">
+                        <i class="fas fa-comments"></i> Abrir Chat
+                    </button>
+                </div>
+                <!-- Amigo 2 -->
+                <div class="bg-white p-4 rounded-lg shadow flex items-center justify-between">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-purple-500 rounded-full flex items-center justify-center text-white font-bold">B</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800">Beatriz Costa</h4>
+                            <span class="text-xs text-gray-400">● Offline</span>
+                        </div>
+                    </div>
+                    <button onclick="openChat('Beatriz Costa')" class="bg-blue-600 text-white px-4 py-2 rounded-full hover:bg-blue-700 text-sm">
+                        <i class="fas fa-comments"></i> Abrir Chat
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- CHAT SEGURO RESTRITO (MODAL) -->
+    <div id="chat-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center z-50 p-4">
+        <div class="bg-white w-full max-w-md rounded-lg shadow-2xl flex flex-col h-[500px]">
+            <div class="bg-blue-600 text-white p-4 rounded-t-lg flex justify-between items-center">
+                <h3 class="font-bold" id="chat-friend-name">Chat</h3>
+                <button onclick="closeChat()" class="hover:text-gray-200 text-xl">&times;</button>
+            </div>
+            
+            <div class="flex-grow p-4 overflow-y-auto bg-gray-50 flex flex-col gap-3" id="chat-messages">
+                <div class="text-xs text-center text-gray-400 font-semibold bg-gray-200 py-1 rounded">⚠️ Chat Restrito Ativado: Uso exclusivo para compartilhamento e foco.</div>
+            </div>
+
+            <!-- Botões de Falas Prontas e Compartilhamento -->
+            <div class="p-4 border-t bg-gray-100 rounded-b-lg">
+                <span class="text-xs font-bold text-gray-500 block mb-2">Selecione uma mensagem permitida:</span>
+                <div class="grid grid-cols-2 gap-2 mb-3">
+                    <button onclick="sendChatMsg('Bora focar nos estudos hoje? 📚')" class="bg-white border hover:bg-gray-50 p-2 text-xs rounded shadow-sm text-left">Bora focar nos estudos? 📚</button>
+                    <button onclick="sendChatMsg('Consegue me ajudar nessa matéria depois? 🆘')" class="bg-white border hover:bg-gray-50 p-2 text-xs rounded shadow-sm text-left">Preciso de ajuda! 🆘</button>
+                    <button onclick="sendChatMsg('Caramba, acabei de acertar a questão de vestibular! 🎯')" class="bg-white border hover:bg-gray-50 p-2 text-xs rounded shadow-sm text-left col-span-2">Acertei a questão agora! 🎯</button>
+                </div>
+                <!-- Botão de Compartilhar Vídeo/Resumo -->
+                <button onclick="sendChatMsg('👉 Te enviei um link: [Vídeoaula + Resumo da matéria pesquisada]')" class="w-full bg-green-600 hover:bg-green-700 text-white p-2.5 rounded font-bold text-sm shadow flex justify-center items-center gap-2">
+                    <i class="fas fa-share-square"></i> Compartilhar Vídeo / Resumo Atual
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- LOGICA EM JAVASCRIPT (Funcionamento de tudo) -->
+    <script>
+        function navigate(sectionId) {
+            document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+            if(sectionId === 'quiz') {
+                document.getElementById('quiz-question-area').classList.remove('hidden');
+                document.getElementById('quiz-result-area').classList.add('hidden');
+                selectedCorrect = false;
+            }
+        }
+
+        function handleLogin(event) {
+            event.preventDefault();
+            document.getElementById('nav-login').innerHTML = '<i class="fas fa-user-circle"></i> Meu Perfil';
+            alert("Logado com sucesso!");
+            navigate('home');
+        }
+
+        function handleSearch(event) {
+            event.preventDefault();
+            const query = document.getElementById('searchInput').value;
+            document.getElementById('searchQueryDisplay').innerText = query;
+            document.getElementById('resumo-titulo').innerText = "Resumo focado em: " + query;
+            navigate('results');
+        }
+
+        function switchTab(tab) {
+            if(tab === 'videos') {
+                document.getElementById('content-videos').classList.remove('hidden');
+                document.getElementById('content-resumos').classList.add('hidden');
+                document.getElementById('tab-videos').className = "py-2 px-6 border-b-4 border-blue-600 font-bold text-blue-600";
+                document.getElementById('tab-resumos').className = "py-2 px-6 border-b-4 border-transparent text-gray-500 hover:text-gray-800";
+            } else {
+                document.getElementById('content-videos').classList.add('hidden');
+                document.getElementById('content-resumos').classList.remove('hidden');
+                document.getElementById('tab-resumos').className = "py-2 px-6 border-b-4 border-blue-600 font-bold text-blue-600";
+                document.getElementById('tab-videos').className = "py-2 px-6 border-b-4 border-transparent text-gray-500 hover:text-gray-800";
+            }
+        }
+
+        let selectedCorrect = false;
+        function selectAnswer(btn, isCorrect) {
+            document.querySelectorAll('#quiz-options button').forEach(b => b.className = "w-full text-left p-4 border rounded hover:bg-blue-50");
+            btn.className = "w-full text-left p-4 border-2 border-blue-600 bg-blue-50 font-semibold rounded";
+            selectedCorrect = isCorrect;
+        }
+
+        function finishQuiz() {
+            document.getElementById('quiz-question-area').classList.add('hidden');
+            document.getElementById('quiz-result-area').classList.remove('hidden');
+            if(selectedCorrect) {
+                document.getElementById('score-text').innerText = "100%";
+                document.getElementById('score-text').className = "text-5xl font-bold text-green-600";
+                document.getElementById('correct-count').innerText = "1";
+            } else {
+                document.getElementById('score-text').innerText = "0%";
+                document.getElementById('score-text').className = "text-5xl font-bold text-red-600";
+                document.getElementById('correct-count').innerText = "0";
+            }
+        }
+
+        function flipCard(cardContainer) {
+            const inner = cardContainer.querySelector('#flashcard-inner');
+            inner.classList.toggle('rotate-y-180');
+        }
+
+        function openChat(friendName) {
+            document.getElementById('chat-friend-name').innerText = "Falar com " + friendName;
+            document.getElementById('chat-modal').classList.remove('hidden');
+        }
+
+        document.getElementById('chat-modal').addEventListener('click', function(e) {
+            if(e.target === this) closeChat();
+        });
+
+        function closeChat() {
+            document.getElementById('chat-modal').classList.add('hidden');
+        }
+
+        function sendChatMsg(msg) {
+            const chatBox = document.getElementById('chat-messages');
+            const msgElement = document.createElement('div');
+            msgElement.className = "self-end bg-blue-600 text-white p-3 rounded-lg max-w-[85%] text-sm shadow";
+            msgElement.innerText = msg;
+            chatBox.appendChild(msgElement);
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+    </script>
+</body>
+</html>
