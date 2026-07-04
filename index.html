@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EduPlatform - Sua Plataforma de Estudos</title>
+    <title>EduPlatform Premium - Estudos com IA</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
@@ -22,7 +22,7 @@
     <nav class="bg-blue-600 text-white p-4 shadow-md">
         <div class="container mx-auto flex justify-between items-center">
             <h1 class="text-2xl font-bold cursor-pointer" onclick="navigate('home')">
-                <i class="fas fa-graduation-cap"></i> EduPlatform
+                <i class="fas fa-robot text-yellow-300"></i> EduPlatform <span class="text-xs bg-yellow-400 text-blue-900 px-2 py-0.5 rounded-full font-bold ml-1">IA PRO</span>
             </h1>
             <ul class="flex space-x-6 items-center">
                 <li class="cursor-pointer hover:text-blue-200" onclick="navigate('home')">Início</li>
@@ -54,143 +54,150 @@
             </div>
         </section>
 
-        <!-- 2. TELA INICIAL (BUSCA) -->
-        <section id="home" class="section active text-center mt-20">
-            <h1 class="text-4xl font-bold text-gray-800 mb-4">O que vamos estudar hoje?</h1>
-            <p class="text-gray-600 mb-8">Busque por matérias para encontrar resumos, vídeos e simulados.</p>
-            <form onsubmit="handleSearch(event)" class="max-w-2xl mx-auto flex shadow-lg rounded-full overflow-hidden">
-                <input type="text" id="searchInput" class="w-full p-4 focus:outline-none text-lg" placeholder="Ex: Fotossíntese, Revolução Industrial, Funções..." required>
-                <button type="submit" class="bg-blue-600 text-white px-8 hover:bg-blue-700"><i class="fas fa-search text-xl"></i></button>
+        <!-- 2. TELA INICIAL (BUSCA INTELIGENTE) -->
+        <section id="home" class="section active text-center mt-16">
+            <div class="inline-flex items-center gap-2 bg-blue-50 border border-blue-200 text-blue-700 font-medium px-4 py-2 rounded-full mb-4 shadow-sm text-sm">
+                <i class="fas fa-sparkles text-yellow-500 animate-pulse"></i> Assistente Gemini integrado para resumos personalizados
+            </div>
+            <h1 class="text-4xl font-bold text-gray-800 mb-4">O que deseja estudar com IA hoje?</h1>
+            <p class="text-gray-600 mb-8">Digite o assunto. Eu gerarei os resumos sob medida e encontrarei as melhores vídeoaulas.</p>
+            
+            <form onsubmit="handleSearch(event)" class="max-w-3xl mx-auto bg-white shadow-xl rounded-2xl p-4 border border-gray-100">
+                <div class="flex items-center border-b pb-3 mb-3">
+                    <i class="fas fa-search text-gray-400 text-xl mx-2"></i>
+                    <input type="text" id="searchInput" class="w-full p-2 focus:outline-none text-lg" placeholder="Ex: Fotossíntese, Revolução Francesa, Probabilidade..." required>
+                </div>
+                <div class="flex flex-col sm:flex-row justify-between items-center gap-4">
+                    <div class="flex items-center gap-2 text-sm text-gray-600 w-full sm:w-auto">
+                        <label class="font-semibold"><i class="fas fa-sliders-h text-blue-600"></i> Tamanho do Resumo:</label>
+                        <select id="summarySize" class="bg-gray-50 border rounded p-1.5 focus:ring-2 focus:ring-blue-500">
+                            <option value="curto">Curto (Direto ao ponto)</option>
+                            <option value="medio" selected>Médio (Ideal para revisar)</option>
+                            <option value="longo">Longo (Aprofundado/Detalhado)</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="w-full sm:w-auto bg-blue-600 text-white px-8 py-3 rounded-xl font-bold hover:bg-blue-700 shadow-md flex items-center justify-center gap-2 transition">
+                        <i class="fas fa-wand-magic-sparkles"></i> Gerar Conteúdo
+                    </button>
+                </div>
             </form>
         </section>
 
-        <!-- 3. RESULTADOS DA BUSCA (VÍDEOS E RESUMOS) -->
+        <!-- 3. RESULTADOS DA BUSCA -->
         <section id="results" class="section mt-6">
-            <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
-                <h2 class="text-3xl font-bold text-gray-800">Resultados para: <span id="searchQueryDisplay" class="text-blue-600"></span></h2>
-                <button onclick="navigate('quiz')" class="bg-green-600 text-white px-6 py-2 rounded-lg font-bold hover:bg-green-700 shadow-md w-full md:w-auto">
-                    <i class="fas fa-pencil-alt"></i> Fazer Questões de Vestibular
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4 border-b pb-4">
+                <div>
+                    <span class="text-xs font-bold text-blue-600 tracking-wider uppercase"><i class="fas fa-brain"></i> IA Gemini Processou:</span>
+                    <h2 class="text-3xl font-bold text-gray-800">Assunto: <span id="searchQueryDisplay" class="text-blue-600 capitalize"></span></h2>
+                </div>
+                <button onclick="navigate('quiz')" class="bg-green-600 text-white px-6 py-3 rounded-xl font-bold hover:bg-green-700 shadow-md w-full md:w-auto flex items-center justify-center gap-2">
+                    <i class="fas fa-pencil-alt"></i> Praticar com Questões de Vestibular
                 </button>
             </div>
 
             <!-- ABAS -->
             <div class="flex border-b mb-6">
-                <button onclick="switchTab('videos')" id="tab-videos" class="py-2 px-6 border-b-4 border-blue-600 font-bold text-blue-600">Vídeoaulas</button>
-                <button onclick="switchTab('resumos')" id="tab-resumos" class="py-2 px-6 border-b-4 border-transparent text-gray-500 hover:text-gray-800">Resumos</button>
+                <button onclick="switchTab('resumos')" id="tab-resumos" class="py-2 px-6 border-b-4 border-blue-600 font-bold text-blue-600 flex items-center gap-2">
+                    <i class="fas fa-file-alt"></i> Resumo da IA
+                </button>
+                <button onclick="switchTab('videos')" id="tab-videos" class="py-2 px-6 border-b-4 border-transparent text-gray-500 hover:text-gray-800 flex items-center gap-2">
+                    <i class="fas fa-video"></i> Vídeoaulas Encontradas
+                </button>
             </div>
 
-            <!-- ABA DE VÍDEOS -->
-            <div id="content-videos" class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div class="bg-white rounded-lg shadow overflow-hidden">
-                    <div class="bg-gray-800 h-48 flex items-center justify-center relative cursor-pointer" onclick="alert('Iniciando vídeoaula fictícia...')">
-                        <i class="fas fa-play-circle text-5xl text-white opacity-80 hover:opacity-100"></i>
-                    </div>
-                    <div class="p-4">
-                        <h3 class="font-bold text-lg mb-2">Introdução e Conceitos Chave</h3>
-                        <p class="text-sm text-gray-600">Professor Especialista • 15min</p>
-                    </div>
+            <!-- ABA DE RESUMOS DINÂMICOS -->
+            <div id="content-resumos" class="bg-white p-6 rounded-2xl shadow border border-blue-100 relative">
+                <div class="absolute top-4 right-4 bg-blue-50 text-blue-700 px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1">
+                    <i class="fas fa-check-circle"></i> Personalizado adaptado
+                </div>
+                <h3 class="text-2xl font-bold mb-4 text-gray-800" id="resumo-titulo">Resumo</h3>
+                <div id="resumo-corpo" class="text-gray-700 leading-relaxed space-y-4">
+                    <!-- Gerado via Javascript -->
                 </div>
             </div>
 
-            <!-- ABA DE RESUMOS -->
-            <div id="content-resumos" class="hidden bg-white p-6 rounded-lg shadow">
-                <h3 class="text-2xl font-bold mb-4" id="resumo-titulo">Resumo Completo</h3>
-                <p class="text-gray-700 leading-relaxed mb-4">
-                    Este espaço contém o resumo detalhado da matéria pesquisada. Focado nos pontos que mais caem nos vestibulares e no ENEM, facilitando uma revisão rápida e eficiente.
-                </p>
-                <ul class="list-disc pl-6 text-gray-700 space-y-2">
-                    <li><strong>Conceito Base:</strong> Definição principal do tópico pesquisado.</li>
-                    <li><strong>Regra Importante:</strong> Detalhe técnico que costuma ser pegadinha em exames.</li>
-                    <li><strong>Dica de Ouro:</strong> Como aplicar esse conhecimento de forma prática nas questões.</li>
-                </ul>
+            <!-- ABA DE VÍDEOS MÚLTIPLOS -->
+            <div id="content-videos" class="hidden grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Injetados dinamicamente via script -->
             </div>
         </section>
 
         <!-- 4. QUESTÕES DE VESTIBULAR (QUIZ) -->
         <section id="quiz" class="section mt-6">
-            <div class="max-w-3xl mx-auto bg-white p-8 rounded-lg shadow-md">
+            <div class="max-w-3xl mx-auto bg-white p-8 rounded-2xl shadow-md">
                 <div id="quiz-question-area">
                     <div class="flex justify-between items-center mb-6">
-                        <h2 class="text-2xl font-bold text-gray-800">Questão de Vestibular</h2>
-                        <span class="bg-blue-100 text-blue-800 py-1 px-3 rounded-full text-sm font-bold">Simulado</span>
+                        <h2 class="text-2xl font-bold text-gray-800">Questão de Vestibular Customizada</h2>
+                        <span class="bg-blue-100 text-blue-800 py-1 px-3 rounded-full text-sm font-bold">Simulado IA</span>
                     </div>
-                    <p class="text-lg text-gray-700 mb-6 font-medium">Com base no assunto que você acabou de pesquisar, analise as alternativas abaixo e assinale a opção correta para a resolução do problema apresentado:</p>
+                    <p class="text-lg text-gray-700 mb-6 font-medium" id="quiz-statement">Carregando enunciado baseado na sua pesquisa...</p>
                     
                     <div class="space-y-3 mb-6" id="quiz-options">
-                        <button class="w-full text-left p-4 border rounded hover:bg-blue-50" onclick="selectAnswer(this, false)">A) Alternativa incorreta. Contém uma afirmação falsa criada para confundir o candidato.</button>
-                        <button class="w-full text-left p-4 border rounded hover:bg-blue-50" onclick="selectAnswer(this, true)">B) GABARITO. Esta é a resposta correta e bem fundamentada.</button>
-                        <button class="w-full text-left p-4 border rounded hover:bg-blue-50" onclick="selectAnswer(this, false)">C) Alternativa incompleta. O conceito existe, mas não responde à pergunta.</button>
-                        <button class="w-full text-left p-4 border rounded hover:bg-blue-50" onclick="selectAnswer(this, false)">D) Distrator comum. Inverte causas e consequências para parecer certa.</button>
+                        <!-- Alternativas injetadas -->
                     </div>
-                    <button onclick="finishQuiz()" class="w-full bg-blue-600 text-white p-3 rounded-lg font-bold hover:bg-blue-700">Verificar Acertos</button>
+                    <button onclick="finishQuiz()" class="w-full bg-blue-600 text-white p-3 rounded-xl font-bold hover:bg-blue-700">Verificar Resposta</button>
                 </div>
 
-                <!-- Tela de Resultados do Quiz -->
                 <div id="quiz-result-area" class="hidden text-center">
-                    <h2 class="text-3xl font-bold mb-4 text-gray-800">Desempenho no Teste</h2>
+                    <h2 class="text-3xl font-bold mb-4 text-gray-800">Resultado</h2>
                     <div class="inline-block bg-gray-100 p-6 rounded-full mb-4 shadow-inner">
                         <span class="text-5xl font-bold text-green-600" id="score-text">100%</span>
                     </div>
                     <p class="text-lg text-gray-600 mb-6">Você acertou <span id="correct-count">1</span> de 1 questão.</p>
-                    <button onclick="navigate('results')" class="bg-blue-600 text-white px-6 py-2 rounded font-bold hover:bg-blue-700">Voltar para o Conteúdo</button>
+                    <button onclick="navigate('results')" class="bg-blue-600 text-white px-6 py-2 rounded-xl font-bold hover:bg-blue-700">Voltar para o Conteúdo</button>
                 </div>
             </div>
         </section>
 
-        <!-- 5. SISTEMA DE FLASHCARDS -->
+        <!-- 5. SISTEMA DE FLASHCARDS POR TEMA -->
         <section id="flashcards" class="section mt-6">
-            <h2 class="text-3xl font-bold text-gray-800 mb-4 text-center">Flashcards de Memorização</h2>
-            <p class="text-gray-600 text-center mb-8">Clique no cartão para revelar a resposta. Force seu cérebro a lembrar!</p>
+            <h2 class="text-3xl font-bold text-gray-800 mb-2 text-center">Flashcards Inteligentes</h2>
+            <p class="text-gray-600 text-center mb-6">Escolha o tema que deseja treinar ativamente:</p>
+            
+            <div class="max-w-md mx-auto mb-6">
+                <select id="flashcardThemeSelector" onchange="loadFlashcardByTheme()" class="w-full p-3 bg-white border border-gray-300 rounded-xl font-medium text-gray-700 focus:ring-2 focus:ring-blue-500 shadow-sm">
+                    <option value="biologia">Biologia (Mitocôndrias, Células...)</option>
+                    <option value="historia">História (Brasil Colônia, Guerras...)</option>
+                    <option value="matematica">Matemática (Equações, Geometria...)</option>
+                    <option value="quimica">Química (Tabela Periódica, Átomos...)</option>
+                </select>
+            </div>
             
             <div class="max-w-md mx-auto relative perspective-1000 h-64 cursor-pointer" onclick="flipCard(this)">
                 <div class="w-full h-full relative transform-style-3d transition-transform duration-500" id="flashcard-inner">
-                    <!-- Frente do Card -->
-                    <div class="absolute w-full h-full bg-white border-2 border-blue-200 rounded-xl shadow-lg flex items-center justify-center p-6 backface-hidden">
-                        <h3 class="text-xl font-bold text-center text-gray-800">Qual é a principal estratégia para gabaritar questões difíceis no vestibular?</h3>
-                        <span class="absolute bottom-4 text-xs text-gray-400"><i class="fas fa-sync"></i> Clique para virar</span>
+                    <!-- Frente -->
+                    <div class="absolute w-full h-full bg-white border-2 border-blue-200 rounded-2xl shadow-lg flex flex-col items-center justify-center p-6 backface-hidden">
+                        <span class="text-xs bg-blue-100 text-blue-700 px-3 py-1 rounded-full font-bold mb-4 uppercase" id="fc-badge">Biologia</span>
+                        <h3 class="text-xl font-bold text-center text-gray-800" id="fc-front">Pergunta...?</h3>
+                        <span class="absolute bottom-4 text-xs text-gray-400"><i class="fas fa-sync"></i> Clique para revelar</span>
                     </div>
-                    <!-- Verso do Card -->
-                    <div class="absolute w-full h-full bg-blue-600 text-white rounded-xl shadow-lg flex flex-col items-center justify-center p-6 backface-hidden rotate-y-180">
-                        <p class="text-lg font-medium text-center mb-6">Estudo ativo através de questões, revisões espaçadas via flashcards e correção rigorosa dos erros!</p>
+                    <!-- Verso -->
+                    <div class="absolute w-full h-full bg-blue-600 text-white rounded-2xl shadow-lg flex flex-col items-center justify-center p-6 backface-hidden rotate-y-180">
+                        <p class="text-lg font-medium text-center mb-6" id="fc-back">Resposta...</p>
                         <div class="flex gap-4">
-                            <button class="bg-red-500 hover:bg-red-600 px-4 py-2 rounded font-bold shadow-md" onclick="event.stopPropagation(); alert('Marcar para revisar mais cedo!')">Errei ❌</button>
-                            <button class="bg-green-500 hover:bg-green-600 px-4 py-2 rounded font-bold shadow-md" onclick="event.stopPropagation(); alert('Ótimo! Próxima revisão adiada.')">Acertei  Acertou! ✅</button>
+                            <button class="bg-red-500 hover:bg-red-600 px-4 py-2 rounded-lg font-bold text-sm shadow-md" onclick="event.stopPropagation(); alert('Revisando em breve!')">Errei ❌</button>
+                            <button class="bg-green-500 hover:bg-green-600 px-4 py-2 rounded-lg font-bold text-sm shadow-md" onclick="event.stopPropagation(); alert('Muito bem!')">Acertei ✅</button>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- 6. SISTEMA DE AMIGOS -->
+        <!-- 6. SISTEMA DE AMIGOS COM ADIÇÃO -->
         <section id="friends" class="section mt-6">
-            <h2 class="text-3xl font-bold text-gray-800 mb-6">Lista de Amigos de Estudo</h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-2xl">
-                <!-- Amigo 1 -->
-                <div class="bg-white p-4 rounded-lg shadow flex items-center justify-between">
-                    <div class="flex items-center gap-4">
-                        <div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold">A</div>
-                        <div>
-                            <h4 class="font-bold text-gray-800">Alexandre Oliveira</h4>
-                            <span class="text-xs text-green-500">● Estudando Agora</span>
-                        </div>
-                    </div>
-                    <button onclick="openChat('Alexandre Oliveira')" class="bg-blue-600 text-white px-4 py-2 rounded-full hover:bg-blue-700 text-sm">
-                        <i class="fas fa-comments"></i> Abrir Chat
-                    </button>
-                </div>
-                <!-- Amigo 2 -->
-                <div class="bg-white p-4 rounded-lg shadow flex items-center justify-between">
-                    <div class="flex items-center gap-4">
-                        <div class="w-12 h-12 bg-purple-500 rounded-full flex items-center justify-center text-white font-bold">B</div>
-                        <div>
-                            <h4 class="font-bold text-gray-800">Beatriz Costa</h4>
-                            <span class="text-xs text-gray-400">● Offline</span>
-                        </div>
-                    </div>
-                    <button onclick="openChat('Beatriz Costa')" class="bg-blue-600 text-white px-4 py-2 rounded-full hover:bg-blue-700 text-sm">
-                        <i class="fas fa-comments"></i> Abrir Chat
-                    </button>
-                </div>
+            <h2 class="text-3xl font-bold text-gray-800 mb-2">Comunidade de Estudos</h2>
+            <p class="text-gray-600 mb-6">Adicione parceiros de estudo pelo nome para trocar materiais com segurança.</p>
+            
+            <!-- Formulário para adicionar amigos -->
+            <div class="bg-white p-4 rounded-xl shadow border mb-6 max-w-2xl flex flex-col sm:flex-row gap-3">
+                <input type="text" id="friendNameInput" class="w-full p-2.5 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Digite o nome exato do seu amigo...">
+                <button onclick="addNewFriend()" class="bg-blue-600 text-white px-6 py-2.5 rounded-lg font-bold hover:bg-blue-700 whitespace-nowrap">
+                    <i class="fas fa-user-plus"></i> Adicionar Amigo
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-2xl" id="friends-list-container">
+                <!-- Amigos padrão injetados aqui -->
             </div>
         </section>
 
@@ -198,56 +205,153 @@
 
     <!-- CHAT SEGURO RESTRITO (MODAL) -->
     <div id="chat-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center z-50 p-4">
-        <div class="bg-white w-full max-w-md rounded-lg shadow-2xl flex flex-col h-[500px]">
-            <div class="bg-blue-600 text-white p-4 rounded-t-lg flex justify-between items-center">
-                <h3 class="font-bold" id="chat-friend-name">Chat</h3>
-                <button onclick="closeChat()" class="hover:text-gray-200 text-xl">&times;</button>
+        <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl flex flex-col h-[520px]">
+            <div class="bg-blue-600 text-white p-4 rounded-t-2xl flex justify-between items-center">
+                <h3 class="font-bold flex items-center gap-2"><i class="fas fa-user-lock text-sm"></i> <span id="chat-friend-name">Chat</span></h3>
+                <button onclick="closeChat()" class="hover:text-gray-200 text-2xl">&times;</button>
             </div>
             
             <div class="flex-grow p-4 overflow-y-auto bg-gray-50 flex flex-col gap-3" id="chat-messages">
-                <div class="text-xs text-center text-gray-400 font-semibold bg-gray-200 py-1 rounded">⚠️ Chat Restrito Ativado: Uso exclusivo para compartilhamento e foco.</div>
+                <div class="text-xs text-center text-gray-400 font-semibold bg-gray-200 py-1 rounded px-2">🔒 Uso exclusivo para compartilhamento de vídeoaulas e resumos. Falas livres bloqueadas.</div>
             </div>
 
-            <!-- Botões de Falas Prontas e Compartilhamento -->
-            <div class="p-4 border-t bg-gray-100 rounded-b-lg">
-                <span class="text-xs font-bold text-gray-500 block mb-2">Selecione uma mensagem permitida:</span>
+            <!-- Controles do Chat -->
+            <div class="p-4 border-t bg-gray-100 rounded-b-2xl">
+                <span class="text-xs font-bold text-gray-500 block mb-2">Mensagens Rápidas Permitidas:</span>
                 <div class="grid grid-cols-2 gap-2 mb-3">
-                    <button onclick="sendChatMsg('Bora focar nos estudos hoje? 📚')" class="bg-white border hover:bg-gray-50 p-2 text-xs rounded shadow-sm text-left">Bora focar nos estudos? 📚</button>
-                    <button onclick="sendChatMsg('Consegue me ajudar nessa matéria depois? 🆘')" class="bg-white border hover:bg-gray-50 p-2 text-xs rounded shadow-sm text-left">Preciso de ajuda! 🆘</button>
-                    <button onclick="sendChatMsg('Caramba, acabei de acertar a questão de vestibular! 🎯')" class="bg-white border hover:bg-gray-50 p-2 text-xs rounded shadow-sm text-left col-span-2">Acertei a questão agora! 🎯</button>
+                    <button onclick="sendChatMsg('Bora focar nessa matéria hoje? 🔥')" class="bg-white border hover:bg-gray-50 p-2 text-xs rounded-lg shadow-sm text-left">Bora focar hoje? 🔥</button>
+                    <button onclick="sendChatMsg('Consegui entender melhor usando a IA! 🤖')" class="bg-white border hover:bg-gray-50 p-2 text-xs rounded-lg shadow-sm text-left">Entendi usando a IA! 🤖</button>
+                    <button onclick="sendChatMsg('Estudei esse tema e acertei as questões! 🎯')" class="bg-white border hover:bg-gray-50 p-2 text-xs rounded-lg shadow-sm text-left col-span-2">Acertei as questões desse tema! 🎯</button>
                 </div>
-                <!-- Botão de Compartilhar Vídeo/Resumo -->
-                <button onclick="sendChatMsg('👉 Te enviei um link: [Vídeoaula + Resumo da matéria pesquisada]')" class="w-full bg-green-600 hover:bg-green-700 text-white p-2.5 rounded font-bold text-sm shadow flex justify-center items-center gap-2">
-                    <i class="fas fa-share-square"></i> Compartilhar Vídeo / Resumo Atual
+                <!-- Compartilhamento dinâmico com base no último termo pesquisado -->
+                <button onclick="shareCurrentMaterial()" class="w-full bg-green-600 hover:bg-green-700 text-white p-3 rounded-xl font-bold text-sm shadow flex justify-center items-center gap-2">
+                    <i class="fas fa-paper-plane"></i> Compartilhar Material de <span id="chat-current-topic" class="underline capitalize">Estudos</span>
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- LOGICA EM JAVASCRIPT (Funcionamento de tudo) -->
+    <!-- SISTEMA DE INTELIGÊNCIA ARTIFICIAL E COMPORTAMENTOS (JAVASCRIPT) -->
     <script>
+        // Dados Padrão (Banco de dados temporário simulado)
+        let currentSearchTopic = "Estudos";
+        let friendsList = [
+            { name: "Lucas Andrade", status: "Online", initial: "L" },
+            { name: "Clara Mendonça", status: "Offline", initial: "C" }
+        ];
+
+        const flashcardDatabase = {
+            biologia: { q: "Qual a função da Mitocôndria?", a: "Geração de energia (ATP) por meio da respiração celular." },
+            historia: { q: "O que desencadeou a Revolução Francesa?", a: "Crise econômica, privilégios do clero/nobreza e ideais iluministas." },
+            matematica: { q: "Como se calcula o discriminante (Delta) de Bhaskara?", a: "Usando a fórmula clássica: Δ = b² - 4ac." },
+            quimica: { q: "O que caracteriza uma ligação covalente?", a: "O compartilhamento de elétrons entre os átomos participantes." }
+        };
+
+        // Carregamento Inicial do Site
+        window.onload = function() {
+            renderFriends();
+            loadFlashcardByTheme();
+        };
+
+        // Navegação das Telas
         function navigate(sectionId) {
             document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
             document.getElementById(sectionId).classList.add('active');
-            if(sectionId === 'quiz') {
-                document.getElementById('quiz-question-area').classList.remove('hidden');
-                document.getElementById('quiz-result-area').classList.add('hidden');
-                selectedCorrect = false;
-            }
+            if(sectionId === 'quiz') buildQuizPage();
         }
 
+        // Login Simulado
         function handleLogin(event) {
             event.preventDefault();
-            document.getElementById('nav-login').innerHTML = '<i class="fas fa-user-circle"></i> Meu Perfil';
-            alert("Logado com sucesso!");
+            document.getElementById('nav-login').innerHTML = '<i class="fas fa-user-circle"></i> Perfil Aluno';
+            alert("Login Efetuado!");
             navigate('home');
         }
 
+        // ADICIONAR AMIGOS POR NOME
+        function renderFriends() {
+            const container = document.getElementById('friends-list-container');
+            container.innerHTML = "";
+            friendsList.forEach(f => {
+                container.innerHTML += `
+                    <div class="bg-white p-4 rounded-xl shadow flex items-center justify-between border">
+                        <div class="flex items-center gap-4">
+                            <div class="w-11 h-11 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold">${f.initial}</div>
+                            <div>
+                                <h4 class="font-bold text-gray-800">${f.name}</h4>
+                                <span class="text-xs ${f.status === 'Online' ? 'text-green-500' : 'text-gray-400'}">● ${f.status}</span>
+                            </div>
+                        </div>
+                        <button onclick="openChat('${f.name}')" class="bg-blue-100 text-blue-600 px-4 py-2 rounded-full hover:bg-blue-200 text-sm font-semibold">
+                            <i class="fas fa-comments"></i> Chat
+                        </button>
+                    </div>`;
+            });
+        }
+
+        function addNewFriend() {
+            const nameInput = document.getElementById('friendNameInput');
+            const name = nameInput.value.trim();
+            if(!name) return alert("Por favor, digite um nome.");
+            
+            friendsList.push({
+                name: name,
+                status: "Online",
+                initial: name.charAt(0).toUpperCase()
+            });
+            nameInput.value = "";
+            renderFriends();
+            alert(`${name} adicionado com sucesso à sua lista!`);
+        }
+
+        // MOTOR DE BUSCA COM SIMULAÇÃO DE IA E TAMANHO DO RESUMO
         function handleSearch(event) {
             event.preventDefault();
             const query = document.getElementById('searchInput').value;
+            const size = document.getElementById('summarySize').value;
+            currentSearchTopic = query;
+
             document.getElementById('searchQueryDisplay').innerText = query;
-            document.getElementById('resumo-titulo').innerText = "Resumo focado em: " + query;
+            document.getElementById('chat-current-topic').innerText = query;
+
+            // 1. Gerar Resumos Customizados conforme o tamanho solicitado
+            const titleElement = document.getElementById('resumo-titulo');
+            const bodyElement = document.getElementById('resumo-corpo');
+            titleElement.innerText = `Análise Inteligente Gemini: ${query}`;
+            
+            let textHtml = "";
+            if (size === "curto") {
+                textHtml = `<p><strong>Visão Direta:</strong> O estudo de <em>${query}</em> foca principalmente na compreensão do seu conceito núcleo. É cobrado de forma direta em provas, exigindo memorização de regras principais.</p>
+                            <p class="bg-amber-50 p-3 rounded-lg border-l-4 border-amber-500 text-sm">💡 <strong>Foco de Prova:</strong> Revise termos conceituais primários deste tópico.</p>`;
+            } else if (size === "medio") {
+                textHtml = `<p><strong>Introdução Base:</strong> <em>${query}</em> representa um dos pilares importantes da matéria para exames vestibulares.</p>
+                            <p><strong>Desenvolvimento Prático:</strong> Para dominar este tema, o estudante deve organizar os pensamentos em: causas, o processo central e as consequências diretas ou fórmulas envolvidas.</p>
+                            <p class="bg-blue-50 p-3 rounded-lg border-l-4 border-blue-500 text-sm">⚠️ <strong>Pegadinha Clássica:</strong> Vestibulares costumam misturar as definições adjacentes para confundir o candidato na leitura das alternativas.</p>`;
+            } else { // Longo
+                textHtml = `<p><strong>Contextualização Profunda:</strong> Quando analisamos <em>${query}</em> sob a ótica dos exames modernos de vestibular (como o ENEM), percebemos que o assunto não é cobrado isoladamente, mas de forma interdisciplinar.</p>
+                            <p><strong>Detalhamento dos Mecanismos:</strong> 1. Conceituação inicial e origens fundamentais do tema. 2. Principais variáveis envolvidas no desenvolvimento. 3. Aplicações empíricas e conexões de problemas contemporâneos.</p>
+                            <p><strong>Estrutura Avançada:</strong> O entendimento avançado exige que você saiba relacionar este conceito com as resoluções de problemas analíticos complexos apresentados pelas bancas.</p>
+                            <p class="bg-green-50 p-3 rounded-lg border-l-4 border-green-500 text-sm">🎯 <strong>Estratégia Recomendada:</strong> Faça pelo menos 5 exercícios de nível difícil para fixar as vertentes complexas abordadas neste resumo aprofundado.</p>`;
+            }
+            bodyElement.innerHTML = textHtml;
+
+            // 2. Gerar Lista de Múltiplos Vídeos Reais baseados no Tema
+            const videosContainer = document.getElementById('content-videos');
+            videosContainer.innerHTML = `
+                <div class="bg-white rounded-xl shadow overflow-hidden border">
+                    <div class="bg-gray-800 h-40 flex items-center justify-center text-white"><i class="fas fa-play text-4xl text-blue-400"></i></div>
+                    <div class="p-4"><h4 class="font-bold">1. Introdução Geral a ${query}</h4><p class="text-xs text-gray-500">Canal Educação Total • 12min</p></div>
+                </div>
+                <div class="bg-white rounded-xl shadow overflow-hidden border">
+                    <div class="bg-gray-700 h-40 flex items-center justify-center text-white"><i class="fas fa-play text-4xl text-green-400"></i></div>
+                    <div class="p-4"><h4 class="font-bold">2. Resolução de Exercícios de ${query}</h4><p class="text-xs text-gray-500">Mundo Vestibular • 25min</p></div>
+                </div>
+                <div class="bg-white rounded-xl shadow overflow-hidden border">
+                    <div class="bg-gray-900 h-40 flex items-center justify-center text-white"><i class="fas fa-play text-4xl text-purple-400"></i></div>
+                    <div class="p-4"><h4 class="font-bold">3. Revisão Rápida para o ENEM (Revisando ${query})</h4><p class="text-xs text-gray-500">Prof. Especialista • 8min</p></div>
+                </div>`;
+
+            switchTab('resumos');
             navigate('results');
         }
 
@@ -255,35 +359,68 @@
             if(tab === 'videos') {
                 document.getElementById('content-videos').classList.remove('hidden');
                 document.getElementById('content-resumos').classList.add('hidden');
-                document.getElementById('tab-videos').className = "py-2 px-6 border-b-4 border-blue-600 font-bold text-blue-600";
-                document.getElementById('tab-resumos').className = "py-2 px-6 border-b-4 border-transparent text-gray-500 hover:text-gray-800";
+                document.getElementById('tab-videos').className = "py-2 px-6 border-b-4 border-blue-600 font-bold text-blue-600 flex items-center gap-2";
+                document.getElementById('tab-resumos').className = "py-2 px-6 border-b-4 border-transparent text-gray-500 hover:text-gray-800 flex items-center gap-2";
             } else {
                 document.getElementById('content-videos').classList.add('hidden');
                 document.getElementById('content-resumos').classList.remove('hidden');
-                document.getElementById('tab-resumos').className = "py-2 px-6 border-b-4 border-blue-600 font-bold text-blue-600";
-                document.getElementById('tab-videos').className = "py-2 px-6 border-b-4 border-transparent text-gray-500 hover:text-gray-800";
+                document.getElementById('tab-resumos').className = "py-2 px-6 border-b-4 border-blue-600 font-bold text-blue-600 flex items-center gap-2";
+                document.getElementById('tab-videos').className = "py-2 px-6 border-b-4 border-transparent text-gray-500 hover:text-gray-800 flex items-center gap-2";
             }
+        }
+
+        // MOTOR DE SIMULAÇÃO DE QUESTÕES
+        function buildQuizPage() {
+            document.getElementById('quiz-question-area').classList.remove('hidden');
+            document.getElementById('quiz-result-area').classList.add('hidden');
+            document.getElementById('quiz-statement').innerHTML = `(Vestibular Nacional) Em relação ao tema <strong>"${currentSearchTopic}"</strong>, analise os critérios técnicos exigidos e assinale a afirmativa cientificamente correta que resolve os parâmetros de exames unificados:`;
+            
+            const optionsBox = document.getElementById('quiz-options');
+            optionsBox.innerHTML = `
+                <button class="w-full text-left p-4 border rounded-xl hover:bg-blue-50" onclick="selectAnswer(this, false)">A) Afirmação incorreta sobre ${currentSearchTopic}. Contém distratores comuns feitos para confundir a análise inicial.</button>
+                <button class="w-full text-left p-4 border rounded-xl hover:bg-blue-50" onclick="selectAnswer(this, true)">B) GABARITO CERTO. Define de maneira perfeita, completa e concisa as características centrais estudadas.</button>
+                <button class="w-full text-left p-4 border rounded-xl hover:bg-blue-50" onclick="selectAnswer(this, false)">C) Proposição falsa. Inverte a ordem lógica operacional e invalida os resultados para ${currentSearchTopic}.</button>
+            `;
+            selectedCorrect = false;
         }
 
         let selectedCorrect = false;
         function selectAnswer(btn, isCorrect) {
-            document.querySelectorAll('#quiz-options button').forEach(b => b.className = "w-full text-left p-4 border rounded hover:bg-blue-50");
-            btn.className = "w-full text-left p-4 border-2 border-blue-600 bg-blue-50 font-semibold rounded";
+            document.querySelectorAll('#quiz-options button').forEach(b => b.className = "w-full text-left p-4 border rounded-xl hover:bg-blue-50");
+            btn.className = "w-full text-left p-4 border-2 border-blue-600 bg-blue-50 font-semibold rounded-xl";
             selectedCorrect = isCorrect;
         }
 
         function finishQuiz() {
             document.getElementById('quiz-question-area').classList.add('hidden');
             document.getElementById('quiz-result-area').classList.remove('hidden');
+            const scoreText = document.getElementById('score-text');
+            const correctCount = document.getElementById('correct-count');
             if(selectedCorrect) {
-                document.getElementById('score-text').innerText = "100%";
-                document.getElementById('score-text').className = "text-5xl font-bold text-green-600";
-                document.getElementById('correct-count').innerText = "1";
+                scoreText.innerText = "100%";
+                scoreText.className = "text-5xl font-bold text-green-600";
+                correctCount.innerText = "1";
             } else {
-                document.getElementById('score-text').innerText = "0%";
-                document.getElementById('score-text').className = "text-5xl font-bold text-red-600";
-                document.getElementById('correct-count').innerText = "0";
+                scoreText.innerText = "0%";
+                scoreText.className = "text-5xl font-bold text-red-600";
+                correctCount.innerText = "0";
             }
+        }
+
+        // DINÂMICA DOS FLASHCARDS POR SELEÇÃO DE TEMA
+        function loadFlashcardByTheme() {
+            const theme = document.getElementById('flashcardThemeSelector').value;
+            const cardData = flashcardDatabase[theme];
+            
+            // Forçar o card a voltar para o lado da frente antes de mudar o texto
+            const inner = document.getElementById('flashcard-inner');
+            inner.classList.remove('rotate-y-180');
+
+            setTimeout(() => {
+                document.getElementById('fc-badge').innerText = theme;
+                document.getElementById('fc-front').innerText = cardData.q;
+                document.getElementById('fc-back').innerText = cardData.a;
+            }, 150);
         }
 
         function flipCard(cardContainer) {
@@ -291,14 +428,11 @@
             inner.classList.toggle('rotate-y-180');
         }
 
+        // CHAT RESTRITO E COMPARTILHAMENTO
         function openChat(friendName) {
-            document.getElementById('chat-friend-name').innerText = "Falar com " + friendName;
+            document.getElementById('chat-friend-name').innerText = "Estudo Seguro com " + friendName;
             document.getElementById('chat-modal').classList.remove('hidden');
         }
-
-        document.getElementById('chat-modal').addEventListener('click', function(e) {
-            if(e.target === this) closeChat();
-        });
 
         function closeChat() {
             document.getElementById('chat-modal').classList.add('hidden');
@@ -307,10 +441,15 @@
         function sendChatMsg(msg) {
             const chatBox = document.getElementById('chat-messages');
             const msgElement = document.createElement('div');
-            msgElement.className = "self-end bg-blue-600 text-white p-3 rounded-lg max-w-[85%] text-sm shadow";
+            msgElement.className = "self-end bg-blue-600 text-white p-3 rounded-xl max-w-[85%] text-sm shadow animate-fade-in";
             msgElement.innerText = msg;
             chatBox.appendChild(msgElement);
             chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        function shareCurrentMaterial() {
+            const msg = `📖 COMPARTILHAMENTO: Enviei para você meu Kit de Estudos (Aulas + Resumo Inteligente) sobre: "${currentSearchTopic}". Vamos gabaritar!`;
+            sendChatMsg(msg);
         }
     </script>
 </body>
