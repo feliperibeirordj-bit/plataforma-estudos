@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EduPlatform Premium - Estudos com IA</title>
+    <title>EduPlatform - Plataforma de Estudos com IA</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
@@ -22,12 +22,13 @@
     <nav class="bg-blue-600 text-white p-4 shadow-md">
         <div class="container mx-auto flex justify-between items-center">
             <h1 class="text-2xl font-bold cursor-pointer" onclick="navigate('home')">
-                <i class="fas fa-robot text-yellow-300"></i> EduPlatform <span class="text-xs bg-yellow-400 text-blue-900 px-2 py-0.5 rounded-full font-bold ml-1">IA PRO</span>
+                <i class="fas fa-robot text-yellow-300"></i> EduPlatform
             </h1>
             <ul class="flex space-x-6 items-center">
                 <li class="cursor-pointer hover:text-blue-200" onclick="navigate('home')">Início</li>
                 <li class="cursor-pointer hover:text-blue-200" onclick="navigate('flashcards')">Flashcards</li>
                 <li class="cursor-pointer hover:text-blue-200" onclick="navigate('friends')">Amigos</li>
+                <li class="cursor-pointer hover:text-blue-200 font-bold bg-yellow-400 text-blue-900 px-3 py-1 rounded-full animate-bounce" id="btn-premium-nav" onclick="openPremiumModal()">Seja PRO ✨</li>
                 <li class="cursor-pointer hover:text-blue-200" onclick="navigate('login')" id="nav-login">Login</li>
             </ul>
         </div>
@@ -35,6 +36,15 @@
 
     <!-- CONTEÚDO PRINCIPAL -->
     <main class="flex-grow container mx-auto p-6">
+
+        <!-- status de assinatura visível -->
+        <div class="max-w-3xl mx-auto mb-4 flex flex-col sm:flex-row justify-between items-start sm:items-center bg-white p-3 rounded-xl shadow-sm border border-gray-200 text-sm gap-2">
+            <span class="text-gray-600 font-medium">Status da Conta: <span id="account-status-badge" class="bg-gray-200 text-gray-800 font-bold px-2 py-0.5 rounded-full text-xs">Plano Gratuito</span></span>
+            <div class="flex gap-4">
+                <span id="limit-resumos-badge" class="text-purple-600 font-semibold cursor-pointer" onclick="openPremiumModal()">2/2 Resumos Longos Restantes</span>
+                <span id="limit-info-badge" class="text-blue-600 font-semibold cursor-pointer" onclick="openPremiumModal()">8/8 Flashcards Restantes hoje</span>
+            </div>
+        </div>
 
         <!-- 1. TELA DE LOGIN -->
         <section id="login" class="section">
@@ -49,34 +59,34 @@
                         <label class="block text-gray-700 mb-2">Senha</label>
                         <input type="password" required class="w-full p-2 border rounded" placeholder="••••••••">
                     </div>
-                    <button type="submit" class="w-full bg-blue-600 text-white p-2 rounded hover:bg-blue-700 font-bold">Entrar / Cadastrar</button>
+                    <button type="submit" class="w-full bg-blue-600 text-white p-2 rounded hover:bg-blue-700 font-bold">Entrar</button>
                 </form>
             </div>
         </section>
 
         <!-- 2. TELA INICIAL (BUSCA INTELIGENTE) -->
         <section id="home" class="section active text-center mt-16">
-            <div class="inline-flex items-center gap-2 bg-blue-50 border border-blue-200 text-blue-700 font-medium px-4 py-2 rounded-full mb-4 shadow-sm text-sm">
-                <i class="fas fa-sparkles text-yellow-500 animate-pulse"></i> Assistente Gemini integrado para resumos personalizados
+            <div class="inline-flex items-center gap-2 bg-blue-50 border border-blue-200 text-blue-700 font-medium px-4 py-2 rounded-full mb-4 text-sm shadow-sm">
+                <i class="fas fa-sparkles text-yellow-500"></i> Inteligência Artificial Gemini integrada
             </div>
-            <h1 class="text-4xl font-bold text-gray-800 mb-4">O que deseja estudar com IA hoje?</h1>
-            <p class="text-gray-600 mb-8">Digite o assunto. Eu gerarei os resumos sob medida e encontrarei as melhores vídeoaulas.</p>
+            <h1 class="text-4xl font-bold text-gray-800 mb-4">O que deseja estudar hoje?</h1>
+            <p class="text-gray-600 mb-8">Nossa IA gerará resumos dinâmicos e focados no seu objetivo.</p>
             
             <form onsubmit="handleSearch(event)" class="max-w-3xl mx-auto bg-white shadow-xl rounded-2xl p-4 border border-gray-100">
                 <div class="flex items-center border-b pb-3 mb-3">
                     <i class="fas fa-search text-gray-400 text-xl mx-2"></i>
-                    <input type="text" id="searchInput" class="w-full p-2 focus:outline-none text-lg" placeholder="Ex: Fotossíntese, Revolução Francesa, Probabilidade..." required>
+                    <input type="text" id="searchInput" class="w-full p-2 focus:outline-none text-lg" placeholder="Ex: Fotossíntese, Revolução Francesa, Funções..." required>
                 </div>
                 <div class="flex flex-col sm:flex-row justify-between items-center gap-4">
                     <div class="flex items-center gap-2 text-sm text-gray-600 w-full sm:w-auto">
                         <label class="font-semibold"><i class="fas fa-sliders-h text-blue-600"></i> Tamanho do Resumo:</label>
-                        <select id="summarySize" class="bg-gray-50 border rounded p-1.5 focus:ring-2 focus:ring-blue-500">
+                        <select id="summarySize" class="bg-gray-50 border rounded p-1.5 font-medium focus:ring-2 focus:ring-blue-500">
                             <option value="curto">Curto (Direto ao ponto)</option>
                             <option value="medio" selected>Médio (Ideal para revisar)</option>
-                            <option value="longo">Longo (Aprofundado/Detalhado)</option>
+                            <option value="longo">⭐ Longo (Limite: 2 grátis por dia)</option>
                         </select>
                     </div>
-                    <button type="submit" class="w-full sm:w-auto bg-blue-600 text-white px-8 py-3 rounded-xl font-bold hover:bg-blue-700 shadow-md flex items-center justify-center gap-2 transition">
+                    <button type="submit" class="w-full sm:w-auto bg-blue-600 text-white px-8 py-3 rounded-xl font-bold hover:bg-blue-700 shadow-md flex items-center justify-center gap-2">
                         <i class="fas fa-wand-magic-sparkles"></i> Gerar Conteúdo
                     </button>
                 </div>
@@ -87,7 +97,6 @@
         <section id="results" class="section mt-6">
             <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4 border-b pb-4">
                 <div>
-                    <span class="text-xs font-bold text-blue-600 tracking-wider uppercase"><i class="fas fa-brain"></i> IA Gemini Processou:</span>
                     <h2 class="text-3xl font-bold text-gray-800">Assunto: <span id="searchQueryDisplay" class="text-blue-600 capitalize"></span></h2>
                 </div>
                 <button onclick="navigate('quiz')" class="bg-green-600 text-white px-6 py-3 rounded-xl font-bold hover:bg-green-700 shadow-md w-full md:w-auto flex items-center justify-center gap-2">
@@ -97,44 +106,30 @@
 
             <!-- ABAS -->
             <div class="flex border-b mb-6">
-                <button onclick="switchTab('resumos')" id="tab-resumos" class="py-2 px-6 border-b-4 border-blue-600 font-bold text-blue-600 flex items-center gap-2">
-                    <i class="fas fa-file-alt"></i> Resumo da IA
-                </button>
-                <button onclick="switchTab('videos')" id="tab-videos" class="py-2 px-6 border-b-4 border-transparent text-gray-500 hover:text-gray-800 flex items-center gap-2">
-                    <i class="fas fa-video"></i> Vídeoaulas Encontradas
-                </button>
+                <button onclick="switchTab('resumos')" id="tab-resumos" class="py-2 px-6 border-b-4 border-blue-600 font-bold text-blue-600">Resumo da IA</button>
+                <button onclick="switchTab('videos')" id="tab-videos" class="py-2 px-6 border-b-4 border-transparent text-gray-500 hover:text-gray-800">Vídeoaulas</button>
             </div>
 
-            <!-- ABA DE RESUMOS DINÂMICOS -->
-            <div id="content-resumos" class="bg-white p-6 rounded-2xl shadow border border-blue-100 relative">
-                <div class="absolute top-4 right-4 bg-blue-50 text-blue-700 px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1">
-                    <i class="fas fa-check-circle"></i> Personalizado adaptado
-                </div>
+            <!-- ABA DE RESUMOS -->
+            <div id="content-resumos" class="bg-white p-6 rounded-2xl shadow border relative">
                 <h3 class="text-2xl font-bold mb-4 text-gray-800" id="resumo-titulo">Resumo</h3>
-                <div id="resumo-corpo" class="text-gray-700 leading-relaxed space-y-4">
-                    <!-- Gerado via Javascript -->
-                </div>
+                <div id="resumo-corpo" class="text-gray-700 leading-relaxed space-y-4"></div>
             </div>
 
-            <!-- ABA DE VÍDEOS MÚLTIPLOS -->
-            <div id="content-videos" class="hidden grid grid-cols-1 md:grid-cols-3 gap-6">
-                <!-- Injetados dinamicamente via script -->
-            </div>
+            <!-- ABA DE VÍDEOS -->
+            <div id="content-videos" class="hidden grid grid-cols-1 md:grid-cols-3 gap-6"></div>
         </section>
 
-        <!-- 4. QUESTÕES DE VESTIBULAR (QUIZ) -->
+        <!-- 4. QUESTÕES (QUIZ) -->
         <section id="quiz" class="section mt-6">
             <div class="max-w-3xl mx-auto bg-white p-8 rounded-2xl shadow-md">
                 <div id="quiz-question-area">
                     <div class="flex justify-between items-center mb-6">
-                        <h2 class="text-2xl font-bold text-gray-800">Questão de Vestibular Customizada</h2>
-                        <span class="bg-blue-100 text-blue-800 py-1 px-3 rounded-full text-sm font-bold">Simulado IA</span>
+                        <h2 class="text-2xl font-bold text-gray-800">Questão de Vestibular</h2>
+                        <span class="bg-blue-100 text-blue-800 py-1 px-3 rounded-full text-sm font-bold">Simulado</span>
                     </div>
-                    <p class="text-lg text-gray-700 mb-6 font-medium" id="quiz-statement">Carregando enunciado baseado na sua pesquisa...</p>
-                    
-                    <div class="space-y-3 mb-6" id="quiz-options">
-                        <!-- Alternativas injetadas -->
-                    </div>
+                    <p class="text-lg text-gray-700 mb-6 font-medium" id="quiz-statement"></p>
+                    <div class="space-y-3 mb-6" id="quiz-options"></div>
                     <button onclick="finishQuiz()" class="w-full bg-blue-600 text-white p-3 rounded-xl font-bold hover:bg-blue-700">Verificar Resposta</button>
                 </div>
 
@@ -143,245 +138,298 @@
                     <div class="inline-block bg-gray-100 p-6 rounded-full mb-4 shadow-inner">
                         <span class="text-5xl font-bold text-green-600" id="score-text">100%</span>
                     </div>
-                    <p class="text-lg text-gray-600 mb-6">Você acertou <span id="correct-count">1</span> de 1 questão.</p>
-                    <button onclick="navigate('results')" class="bg-blue-600 text-white px-6 py-2 rounded-xl font-bold hover:bg-blue-700">Voltar para o Conteúdo</button>
+                    <p class="text-lg text-gray-600 mb-6">Você completou o teste simulado!</p>
+                    <button onclick="navigate('results')" class="bg-blue-600 text-white px-6 py-2 rounded-xl font-bold hover:bg-blue-700">Voltar</button>
                 </div>
             </div>
         </section>
 
-        <!-- 5. SISTEMA DE FLASHCARDS POR TEMA -->
+        <!-- 5. FLASHCARDS -->
         <section id="flashcards" class="section mt-6">
-            <h2 class="text-3xl font-bold text-gray-800 mb-2 text-center">Flashcards Inteligentes</h2>
-            <p class="text-gray-600 text-center mb-6">Escolha o tema que deseja treinar ativamente:</p>
+            <h2 class="text-3xl font-bold text-gray-800 mb-2 text-center">Flashcards de Memorização</h2>
+            <p class="text-gray-600 text-center mb-6">Selecione o assunto desejado:</p>
             
             <div class="max-w-md mx-auto mb-6">
-                <select id="flashcardThemeSelector" onchange="loadFlashcardByTheme()" class="w-full p-3 bg-white border border-gray-300 rounded-xl font-medium text-gray-700 focus:ring-2 focus:ring-blue-500 shadow-sm">
+                <select id="flashcardThemeSelector" onchange="loadFlashcardByTheme()" class="w-full p-3 bg-white border border-gray-300 rounded-xl font-medium text-gray-700 shadow-sm">
                     <option value="biologia">Biologia (Mitocôndrias, Células...)</option>
-                    <option value="historia">História (Brasil Colônia, Guerras...)</option>
+                    <option value="historia">História (Revoluções, Guerras...)</option>
                     <option value="matematica">Matemática (Equações, Geometria...)</option>
-                    <option value="quimica">Química (Tabela Periódica, Átomos...)</option>
                 </select>
             </div>
             
-            <div class="max-w-md mx-auto relative perspective-1000 h-64 cursor-pointer" onclick="flipCard(this)">
-                <div class="w-full h-full relative transform-style-3d transition-transform duration-500" id="flashcard-inner">
+            <!-- Caixa de exibição do Card ou Bloqueio -->
+            <div class="max-w-md mx-auto relative perspective-1000 h-64" id="flashcard-box-container">
+                <div class="w-full h-full relative transform-style-3d transition-transform duration-500 cursor-pointer" id="flashcard-inner" onclick="flipCard(this)">
                     <!-- Frente -->
                     <div class="absolute w-full h-full bg-white border-2 border-blue-200 rounded-2xl shadow-lg flex flex-col items-center justify-center p-6 backface-hidden">
                         <span class="text-xs bg-blue-100 text-blue-700 px-3 py-1 rounded-full font-bold mb-4 uppercase" id="fc-badge">Biologia</span>
-                        <h3 class="text-xl font-bold text-center text-gray-800" id="fc-front">Pergunta...?</h3>
-                        <span class="absolute bottom-4 text-xs text-gray-400"><i class="fas fa-sync"></i> Clique para revelar</span>
+                        <h3 class="text-xl font-bold text-center text-gray-800" id="fc-front">Carregando...</h3>
+                        <span class="absolute bottom-4 text-xs text-gray-400"><i class="fas fa-sync"></i> Clique para virar</span>
                     </div>
                     <!-- Verso -->
                     <div class="absolute w-full h-full bg-blue-600 text-white rounded-2xl shadow-lg flex flex-col items-center justify-center p-6 backface-hidden rotate-y-180">
                         <p class="text-lg font-medium text-center mb-6" id="fc-back">Resposta...</p>
                         <div class="flex gap-4">
-                            <button class="bg-red-500 hover:bg-red-600 px-4 py-2 rounded-lg font-bold text-sm shadow-md" onclick="event.stopPropagation(); alert('Revisando em breve!')">Errei ❌</button>
-                            <button class="bg-green-500 hover:bg-green-600 px-4 py-2 rounded-lg font-bold text-sm shadow-md" onclick="event.stopPropagation(); alert('Muito bem!')">Acertei ✅</button>
+                            <button class="bg-red-500 hover:bg-red-600 px-4 py-2 rounded-lg font-bold text-sm shadow-md" onclick="event.stopPropagation(); useCard();">Errei ❌</button>
+                            <button class="bg-green-500 hover:bg-green-600 px-4 py-2 rounded-lg font-bold text-sm shadow-md" onclick="event.stopPropagation(); useCard();">Acertei ✅</button>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- 6. SISTEMA DE AMIGOS COM ADIÇÃO -->
+        <!-- 6. AMIGOS E PAINEL DE ESTATÍSTICAS EXCLUSIVO PREMIUM -->
         <section id="friends" class="section mt-6">
-            <h2 class="text-3xl font-bold text-gray-800 mb-2">Comunidade de Estudos</h2>
-            <p class="text-gray-600 mb-6">Adicione parceiros de estudo pelo nome para trocar materiais com segurança.</p>
-            
-            <!-- Formulário para adicionar amigos -->
-            <div class="bg-white p-4 rounded-xl shadow border mb-6 max-w-2xl flex flex-col sm:flex-row gap-3">
-                <input type="text" id="friendNameInput" class="w-full p-2.5 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Digite o nome exato do seu amigo...">
-                <button onclick="addNewFriend()" class="bg-blue-600 text-white px-6 py-2.5 rounded-lg font-bold hover:bg-blue-700 whitespace-nowrap">
-                    <i class="fas fa-user-plus"></i> Adicionar Amigo
-                </button>
+            <!-- Banner de Estatísticas Bloqueado/Liberado -->
+            <div id="premium-stats-panel" class="max-w-2xl bg-gradient-to-r from-purple-900 to-indigo-800 text-white p-6 rounded-2xl shadow-lg mb-8 relative overflow-hidden">
+                <div id="stats-locked-overlay" class="absolute inset-0 bg-black bg-opacity-75 flex flex-col items-center justify-center text-center p-4">
+                    <p class="font-bold text-lg text-yellow-300"><i class="fas fa-lock"></i> Gráficos de Desempenho e Evolução</p>
+                    <p class="text-xs text-gray-300 mb-3 max-w-sm">Veja quais matérias você mais errou e monte um cronograma automático de revisão.</p>
+                    <button onclick="openPremiumModal()" class="bg-yellow-400 text-gray-900 font-bold text-xs px-4 py-1.5 rounded-full shadow hover:bg-yellow-300">Desbloquear com Premium</button>
+                </div>
+                <h3 class="font-bold text-xl mb-4 text-yellow-300"><i class="fas fa-chart-line"></i> Painel de Desempenho PRO</h3>
+                <div class="grid grid-cols-3 gap-4 text-center">
+                    <div class="bg-white bg-opacity-10 p-3 rounded-xl"><p class="text-xs text-gray-300">Acertos</p><p class="text-2xl font-bold text-green-400">88%</p></div>
+                    <div class="bg-white bg-opacity-10 p-3 rounded-xl"><p class="text-xs text-gray-300">Revisões</p><p class="text-2xl font-bold text-blue-300">42 Cards</p></div>
+                    <div class="bg-white bg-opacity-10 p-3 rounded-xl"><p class="text-xs text-gray-300">Meta Semanal</p><p class="text-2xl font-bold text-yellow-400">Concluída</p></div>
+                </div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-2xl" id="friends-list-container">
-                <!-- Amigos padrão injetados aqui -->
+            <h2 class="text-3xl font-bold text-gray-800 mb-2">Comunidade de Estudos</h2>
+            <p class="text-gray-600 mb-6">Adicione amigos pelo nome e use o chat seguro sem distrações.</p>
+            
+            <div class="bg-white p-4 rounded-xl shadow border mb-6 max-w-2xl flex flex-col sm:flex-row gap-3">
+                <input type="text" id="friendNameInput" class="w-full p-2.5 border rounded-lg focus:outline-none" placeholder="Nome do amigo...">
+                <button onclick="addNewFriend()" class="bg-blue-600 text-white px-6 py-2.5 rounded-lg font-bold hover:bg-blue-700">Adicionar Amigo</button>
             </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-2xl" id="friends-list-container"></div>
         </section>
 
     </main>
 
-    <!-- CHAT SEGURO RESTRITO (MODAL) -->
-    <div id="chat-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center z-50 p-4">
-        <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl flex flex-col h-[520px]">
-            <div class="bg-blue-600 text-white p-4 rounded-t-2xl flex justify-between items-center">
-                <h3 class="font-bold flex items-center gap-2"><i class="fas fa-user-lock text-sm"></i> <span id="chat-friend-name">Chat</span></h3>
-                <button onclick="closeChat()" class="hover:text-gray-200 text-2xl">&times;</button>
-            </div>
+    <!-- MODAL DE VENDAS PREMIUM (POP-UP) -->
+    <div id="premium-modal" class="fixed inset-0 bg-black bg-opacity-60 hidden flex items-center justify-center z-50 p-4">
+        <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl p-6 relative border-t-8 border-yellow-400">
+            <button onclick="closePremiumModal()" class="absolute top-4 right-4 text-2xl text-gray-400 hover:text-gray-600">&times;</button>
             
-            <div class="flex-grow p-4 overflow-y-auto bg-gray-50 flex flex-col gap-3" id="chat-messages">
-                <div class="text-xs text-center text-gray-400 font-semibold bg-gray-200 py-1 rounded px-2">🔒 Uso exclusivo para compartilhamento de vídeoaulas e resumos. Falas livres bloqueadas.</div>
+            <div class="text-center mb-6">
+                <span class="bg-yellow-100 text-yellow-800 text-xs px-3 py-1 rounded-full font-bold uppercase"><i class="fas fa-crown"></i> Plano Premium</span>
+                <h3 class="text-2xl font-bold text-gray-900 mt-2">Acelere Sua Aprovação</h3>
+                <p class="text-gray-500 text-sm mt-1">Estude melhor com recursos ilimitados de Inteligência Artificial.</p>
             </div>
 
-            <!-- Controles do Chat -->
+            <div class="space-y-3 mb-6">
+                <div class="flex items-start gap-3 text-sm"><i class="fas fa-check text-green-500 mt-1"></i> <div><strong>Resumos Longos Ilimitados:</strong> Sem limites diários para gerar explicações profundas.</div></div>
+                <div class="flex items-start gap-3 text-sm"><i class="fas fa-check text-green-500 mt-1"></i> <div><strong>Flashcards Sem Bloqueios:</strong> Pratique com quantos cartões quiser por dia.</div></div>
+                <div class="flex items-start gap-3 text-sm"><i class="fas fa-check text-green-500 mt-1"></i> <div><strong>Painel de Estatísticas Avançado:</strong> Saiba exatamente seus pontos fracos por matéria.</div></div>
+            </div>
+
+            <div class="bg-gray-50 p-4 rounded-xl text-center mb-6 border">
+                <p class="text-xs text-gray-400 line-through">De R$ 29,90/mês</p>
+                <p class="text-3xl font-extrabold text-blue-600">R$ 14,90 <span class="text-xs font-normal text-gray-500">/ mês</span></p>
+            </div>
+
+            <button onclick="activatePremiumSimulation()" class="w-full bg-gradient-to-r from-yellow-400 to-amber-500 hover:from-yellow-500 hover:to-amber-600 text-gray-900 font-extrabold p-3 rounded-xl shadow-md transition transform active:scale-95 text-center block">
+                <i class="fas fa-sparkles"></i> Experimentar Premium (Simular)
+            </button>
+        </div>
+    </div>
+
+    <!-- MODAL DE CHAT RESTRITO -->
+    <div id="chat-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center z-50 p-4">
+        <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl flex flex-col h-[500px]">
+            <div class="bg-blue-600 text-white p-4 rounded-t-2xl flex justify-between items-center">
+                <h3 class="font-bold" id="chat-friend-name">Chat</h3>
+                <button onclick="closeChat()" class="text-2xl">&times;</button>
+            </div>
+            <div class="flex-grow p-4 overflow-y-auto bg-gray-50 flex flex-col gap-3" id="chat-messages"></div>
             <div class="p-4 border-t bg-gray-100 rounded-b-2xl">
-                <span class="text-xs font-bold text-gray-500 block mb-2">Mensagens Rápidas Permitidas:</span>
                 <div class="grid grid-cols-2 gap-2 mb-3">
-                    <button onclick="sendChatMsg('Bora focar nessa matéria hoje? 🔥')" class="bg-white border hover:bg-gray-50 p-2 text-xs rounded-lg shadow-sm text-left">Bora focar hoje? 🔥</button>
-                    <button onclick="sendChatMsg('Consegui entender melhor usando a IA! 🤖')" class="bg-white border hover:bg-gray-50 p-2 text-xs rounded-lg shadow-sm text-left">Entendi usando a IA! 🤖</button>
-                    <button onclick="sendChatMsg('Estudei esse tema e acertei as questões! 🎯')" class="bg-white border hover:bg-gray-50 p-2 text-xs rounded-lg shadow-sm text-left col-span-2">Acertei as questões desse tema! 🎯</button>
+                    <button onclick="sendChatMsg('Bora focar nessa matéria hoje? 🔥')" class="bg-white border p-2 text-xs rounded-lg shadow-sm text-left">Bora focar hoje? 🔥</button>
+                    <button onclick="sendChatMsg('Consegui entender melhor usando a IA! 🤖')" class="bg-white border p-2 text-xs rounded-lg shadow-sm text-left">Entendi usando a IA! 🤖</button>
                 </div>
-                <!-- Compartilhamento dinâmico com base no último termo pesquisado -->
-                <button onclick="shareCurrentMaterial()" class="w-full bg-green-600 hover:bg-green-700 text-white p-3 rounded-xl font-bold text-sm shadow flex justify-center items-center gap-2">
-                    <i class="fas fa-paper-plane"></i> Compartilhar Material de <span id="chat-current-topic" class="underline capitalize">Estudos</span>
-                </button>
+                <button onclick="shareCurrentMaterial()" class="w-full bg-green-600 text-white p-3 rounded-xl font-bold text-sm shadow">Compartilhar Material Atual</button>
             </div>
         </div>
     </div>
 
-    <!-- SISTEMA DE INTELIGÊNCIA ARTIFICIAL E COMPORTAMENTOS (JAVASCRIPT) -->
+    <!-- LÓGICA DO SISTEMA -->
     <script>
-        // Dados Padrão (Banco de dados temporário simulado)
+        // CONTROLE DE ASSINATURA E NOVOS LIMITES SOLICITADOS
+        let isPremium = false; 
+        
+        let flashcardsUsedToday = 0;
+        const maxFreeCards = 8; // Aumentado de 3 para 8
+
+        let longSummariesUsedToday = 0;
+        const maxFreeLongSummaries = 2; // Agora o usuário grátis pode fazer até 2 resumos longos
+
         let currentSearchTopic = "Estudos";
-        let friendsList = [
-            { name: "Lucas Andrade", status: "Online", initial: "L" },
-            { name: "Clara Mendonça", status: "Offline", initial: "C" }
-        ];
+        let friendsList = [{ name: "Lucas Andrade", status: "Online", initial: "L" }];
 
         const flashcardDatabase = {
             biologia: { q: "Qual a função da Mitocôndria?", a: "Geração de energia (ATP) por meio da respiração celular." },
-            historia: { q: "O que desencadeou a Revolução Francesa?", a: "Crise econômica, privilégios do clero/nobreza e ideais iluministas." },
-            matematica: { q: "Como se calcula o discriminante (Delta) de Bhaskara?", a: "Usando a fórmula clássica: Δ = b² - 4ac." },
-            quimica: { q: "O que caracteriza uma ligação covalente?", a: "O compartilhamento de elétrons entre os átomos participantes." }
+            historia: { q: "O que desencadeou a Revolution Francesa?", a: "Crise econômica, desigualdade social e ideais iluministas." },
+            matematica: { q: "Qual a fórmula do discriminante (Delta)?", a: "Δ = b² - 4ac." }
         };
 
-        // Carregamento Inicial do Site
         window.onload = function() {
             renderFriends();
             loadFlashcardByTheme();
+            updateUIPermissions();
         };
 
-        // Navegação das Telas
-        function navigate(sectionId) {
-            document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
-            document.getElementById(sectionId).classList.add('active');
-            if(sectionId === 'quiz') buildQuizPage();
+        function updateUIPermissions() {
+            const statusBadge = document.getElementById('account-status-badge');
+            const limitCardsBadge = document.getElementById('limit-info-badge');
+            const limitResumosBadge = document.getElementById('limit-resumos-badge');
+            const statsPanel = document.getElementById('stats-locked-overlay');
+            const navBtn = document.getElementById('btn-premium-nav');
+
+            if (isPremium) {
+                statusBadge.innerText = "Plano Premium PRO ✨";
+                statusBadge.className = "bg-yellow-400 text-blue-900 font-bold px-2 py-0.5 rounded-full text-xs shadow-sm";
+                
+                limitCardsBadge.innerText = "Flashcards Ilimitados";
+                limitCardsBadge.className = "text-green-600 font-bold";
+                
+                limitResumosBadge.innerText = "Resumos Ilimitados";
+                limitResumosBadge.className = "text-green-600 font-bold";
+                
+                if(statsPanel) statsPanel.classList.add('hidden');
+                if(navBtn) navBtn.style.display = 'none';
+            } else {
+                statusBadge.innerText = "Plano Gratuito";
+                statusBadge.className = "bg-gray-200 text-gray-800 font-bold px-2 py-0.5 rounded-full text-xs";
+                
+                limitCardsBadge.innerText = `${maxFreeCards - flashcardsUsedToday}/${maxFreeCards} Flashcards Restantes hoje`;
+                limitResumosBadge.innerText = `${maxFreeLongSummaries - longSummariesUsedToday}/${maxFreeLongSummaries} Resumos Longos Restantes`;
+            }
         }
 
-        // Login Simulado
-        function handleLogin(event) {
-            event.preventDefault();
-            document.getElementById('nav-login').innerHTML = '<i class="fas fa-user-circle"></i> Perfil Aluno';
-            alert("Login Efetuado!");
-            navigate('home');
+        function openPremiumModal() { document.getElementById('premium-modal').classList.remove('hidden'); }
+        function closePremiumModal() { document.getElementById('premium-modal').classList.add('hidden'); }
+        
+        function activatePremiumSimulation() {
+            isPremium = true;
+            closePremiumModal();
+            updateUIPermissions();
+            loadFlashcardByTheme();
+            alert("Parabéns! Sua conta foi atualizada para Premium com sucesso (Simulação ativada). Todos os limites foram removidos!");
         }
 
-        // ADICIONAR AMIGOS POR NOME
-        function renderFriends() {
-            const container = document.getElementById('friends-list-container');
-            container.innerHTML = "";
-            friendsList.forEach(f => {
-                container.innerHTML += `
-                    <div class="bg-white p-4 rounded-xl shadow flex items-center justify-between border">
-                        <div class="flex items-center gap-4">
-                            <div class="w-11 h-11 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold">${f.initial}</div>
-                            <div>
-                                <h4 class="font-bold text-gray-800">${f.name}</h4>
-                                <span class="text-xs ${f.status === 'Online' ? 'text-green-500' : 'text-gray-400'}">● ${f.status}</span>
-                            </div>
-                        </div>
-                        <button onclick="openChat('${f.name}')" class="bg-blue-100 text-blue-600 px-4 py-2 rounded-full hover:bg-blue-200 text-sm font-semibold">
-                            <i class="fas fa-comments"></i> Chat
-                        </button>
-                    </div>`;
-            });
-        }
-
-        function addNewFriend() {
-            const nameInput = document.getElementById('friendNameInput');
-            const name = nameInput.value.trim();
-            if(!name) return alert("Por favor, digite um nome.");
-            
-            friendsList.push({
-                name: name,
-                status: "Online",
-                initial: name.charAt(0).toUpperCase()
-            });
-            nameInput.value = "";
-            renderFriends();
-            alert(`${name} adicionado com sucesso à sua lista!`);
-        }
-
-        // MOTOR DE BUSCA COM SIMULAÇÃO DE IA E TAMANHO DO RESUMO
         function handleSearch(event) {
             event.preventDefault();
             const query = document.getElementById('searchInput').value;
             const size = document.getElementById('summarySize').value;
-            currentSearchTopic = query;
 
-            document.getElementById('searchQueryDisplay').innerText = query;
-            document.getElementById('chat-current-topic').innerText = query;
-
-            // 1. Gerar Resumos Customizados conforme o tamanho solicitado
-            const titleElement = document.getElementById('resumo-titulo');
-            const bodyElement = document.getElementById('resumo-corpo');
-            titleElement.innerText = `Análise Inteligente Gemini: ${query}`;
-            
-            let textHtml = "";
-            if (size === "curto") {
-                textHtml = `<p><strong>Visão Direta:</strong> O estudo de <em>${query}</em> foca principalmente na compreensão do seu conceito núcleo. É cobrado de forma direta em provas, exigindo memorização de regras principais.</p>
-                            <p class="bg-amber-50 p-3 rounded-lg border-l-4 border-amber-500 text-sm">💡 <strong>Foco de Prova:</strong> Revise termos conceituais primários deste tópico.</p>`;
-            } else if (size === "medio") {
-                textHtml = `<p><strong>Introdução Base:</strong> <em>${query}</em> representa um dos pilares importantes da matéria para exames vestibulares.</p>
-                            <p><strong>Desenvolvimento Prático:</strong> Para dominar este tema, o estudante deve organizar os pensamentos em: causas, o processo central e as consequências diretas ou fórmulas envolvidas.</p>
-                            <p class="bg-blue-50 p-3 rounded-lg border-l-4 border-blue-500 text-sm">⚠️ <strong>Pegadinha Clássica:</strong> Vestibulares costumam misturar as definições adjacentes para confundir o candidato na leitura das alternativas.</p>`;
-            } else { // Longo
-                textHtml = `<p><strong>Contextualização Profunda:</strong> Quando analisamos <em>${query}</em> sob a ótica dos exames modernos de vestibular (como o ENEM), percebemos que o assunto não é cobrado isoladamente, mas de forma interdisciplinar.</p>
-                            <p><strong>Detalhamento dos Mecanismos:</strong> 1. Conceituação inicial e origens fundamentais do tema. 2. Principais variáveis envolvidas no desenvolvimento. 3. Aplicações empíricas e conexões de problemas contemporâneos.</p>
-                            <p><strong>Estrutura Avançada:</strong> O entendimento avançado exige que você saiba relacionar este conceito com as resoluções de problemas analíticos complexos apresentados pelas bancas.</p>
-                            <p class="bg-green-50 p-3 rounded-lg border-l-4 border-green-500 text-sm">🎯 <strong>Estratégia Recomendada:</strong> Faça pelo menos 5 exercícios de nível difícil para fixar as vertentes complexas abordadas neste resumo aprofundado.</p>`;
+            // NOVA REGRA: Bloqueio dinâmico para Resumos Longos após atingir o limite de 2
+            if (size === 'longo' && !isPremium) {
+                if (longSummariesUsedToday >= maxFreeLongSummaries) {
+                    openPremiumModal();
+                    alert("Você atingiu o limite de 2 resumos longos gratuitos de hoje! Assine o Premium para criar resumos profundos ilimitados.");
+                    return;
+                }
+                longSummariesUsedToday++;
             }
+
+            currentSearchTopic = query;
+            document.getElementById('searchQueryDisplay').innerText = query;
+            
+            const bodyElement = document.getElementById('resumo-corpo');
+            let textHtml = "";
+
+            if (size === "curto") {
+                textHtml = `<p><strong>Foco Direto:</strong> O assunto <em>${query}</em> exige memorização dos tópicos estruturais principais para provas rápidas.</p>`;
+            } else if (size === "medio") {
+                textHtml = `<p><strong>Resumo Médio:</strong> <em>${query}</em> é recorrente em exames nacionais. Concentre-se nas regras de causa, efeito e nas fórmulas aplicadas associadas a este conceito.</p>`;
+            } else if (size === "longo") {
+                textHtml = `
+                    <p class="text-purple-700 font-bold"><i class="fas fa-file-alt"></i> Resumo Longo Gerado (Uso do limite gratuito diário)</p>
+                    <p>Análise completa e detalhada sobre <strong>${query}</strong> para exames de alto rendimento. Abordamos aqui discussões de casos avançados, dissertações e análises completas de fórmulas e contextualizações de notas de corte.</p>`;
+            }
+
             bodyElement.innerHTML = textHtml;
-
-            // 2. Gerar Lista de Múltiplos Vídeos Reais baseados no Tema
-            const videosContainer = document.getElementById('content-videos');
-            videosContainer.innerHTML = `
-                <div class="bg-white rounded-xl shadow overflow-hidden border">
-                    <div class="bg-gray-800 h-40 flex items-center justify-center text-white"><i class="fas fa-play text-4xl text-blue-400"></i></div>
-                    <div class="p-4"><h4 class="font-bold">1. Introdução Geral a ${query}</h4><p class="text-xs text-gray-500">Canal Educação Total • 12min</p></div>
-                </div>
-                <div class="bg-white rounded-xl shadow overflow-hidden border">
-                    <div class="bg-gray-700 h-40 flex items-center justify-center text-white"><i class="fas fa-play text-4xl text-green-400"></i></div>
-                    <div class="p-4"><h4 class="font-bold">2. Resolução de Exercícios de ${query}</h4><p class="text-xs text-gray-500">Mundo Vestibular • 25min</p></div>
-                </div>
-                <div class="bg-white rounded-xl shadow overflow-hidden border">
-                    <div class="bg-gray-900 h-40 flex items-center justify-center text-white"><i class="fas fa-play text-4xl text-purple-400"></i></div>
-                    <div class="p-4"><h4 class="font-bold">3. Revisão Rápida para o ENEM (Revisando ${query})</h4><p class="text-xs text-gray-500">Prof. Especialista • 8min</p></div>
-                </div>`;
-
+            updateUIPermissions();
+            
+            document.getElementById('content-videos').innerHTML = `
+                <div class="bg-white border p-4 rounded-xl shadow-sm"><strong>Vídeo 1:</strong> Fundamentos de ${query}</div>
+                <div class="bg-white border p-4 rounded-xl shadow-sm"><strong>Vídeo 2:</strong> Resolução Avançada de ${query}</div>`;
+            
             switchTab('resumos');
             navigate('results');
         }
 
-        function switchTab(tab) {
-            if(tab === 'videos') {
-                document.getElementById('content-videos').classList.remove('hidden');
-                document.getElementById('content-resumos').classList.add('hidden');
-                document.getElementById('tab-videos').className = "py-2 px-6 border-b-4 border-blue-600 font-bold text-blue-600 flex items-center gap-2";
-                document.getElementById('tab-resumos').className = "py-2 px-6 border-b-4 border-transparent text-gray-500 hover:text-gray-800 flex items-center gap-2";
-            } else {
-                document.getElementById('content-videos').classList.add('hidden');
-                document.getElementById('content-resumos').classList.remove('hidden');
-                document.getElementById('tab-resumos').className = "py-2 px-6 border-b-4 border-blue-600 font-bold text-blue-600 flex items-center gap-2";
-                document.getElementById('tab-videos').className = "py-2 px-6 border-b-4 border-transparent text-gray-500 hover:text-gray-800 flex items-center gap-2";
+        // TRAVA DOS FLASHCARDS EXPANDIDA PARA 8 USOS
+        function useCard() {
+            if (!isPremium) {
+                flashcardsUsedToday++;
+                updateUIPermissions();
+                if (flashcardsUsedToday >= maxFreeCards) {
+                    lockFlashcards();
+                }
             }
         }
 
-        // MOTOR DE SIMULAÇÃO DE QUESTÕES
+        function lockFlashcards() {
+            document.getElementById('flashcard-box-container').innerHTML = `
+                <div class="w-full h-full bg-gray-900 text-white rounded-2xl flex flex-col items-center justify-center text-center p-6 border-2 border-dashed border-yellow-400">
+                    <i class="fas fa-lock text-3xl text-yellow-400 mb-3"></i>
+                    <p class="font-bold text-lg">Limite Diário Atingido</p>
+                    <p class="text-xs text-gray-400 mb-4">Você já usou seus 8 cartões de estudos gratuitos por hoje.</p>
+                    <button onclick="openPremiumModal()" class="bg-yellow-400 text-gray-900 font-extrabold text-sm px-6 py-2 rounded-xl hover:bg-yellow-300">Liberar Flashcards Ilimitados</button>
+                </div>`;
+        }
+
+        function loadFlashcardByTheme() {
+            if (!isPremium && flashcardsUsedToday >= maxFreeCards) {
+                lockFlashcards();
+                return;
+            }
+            
+            // Restaura a estrutura visual padrão do card caso o container tenha sido travado e o usuário ativou o premium posteriormente
+            const container = document.getElementById('flashcard-box-container');
+            if (container.querySelector('.fa-lock')) {
+                container.innerHTML = `
+                    <div class="w-full h-full relative transform-style-3d transition-transform duration-500 cursor-pointer" id="flashcard-inner" onclick="flipCard(this)">
+                        <div class="absolute w-full h-full bg-white border-2 border-blue-200 rounded-2xl shadow-lg flex flex-col items-center justify-center p-6 backface-hidden">
+                            <span class="text-xs bg-blue-100 text-blue-700 px-3 py-1 rounded-full font-bold mb-4 uppercase" id="fc-badge">Biologia</span>
+                            <h3 class="text-xl font-bold text-center text-gray-800" id="fc-front">Carregando...</h3>
+                            <span class="absolute bottom-4 text-xs text-gray-400"><i class="fas fa-sync"></i> Clique para virar</span>
+                        </div>
+                        <div class="absolute w-full h-full bg-blue-600 text-white rounded-2xl shadow-lg flex flex-col items-center justify-center p-6 backface-hidden rotate-y-180">
+                            <p class="text-lg font-medium text-center mb-6" id="fc-back">Resposta...</p>
+                            <div class="flex gap-4">
+                                <button class="bg-red-500 hover:bg-red-600 px-4 py-2 rounded-lg font-bold text-sm shadow-md" onclick="event.stopPropagation(); useCard();">Errei ❌</button>
+                                <button class="bg-green-500 hover:bg-green-600 px-4 py-2 rounded-lg font-bold text-sm shadow-md" onclick="event.stopPropagation(); useCard();">Acertei ✅</button>
+                            </div>
+                        </div>
+                    </div>`;
+            }
+
+            const theme = document.getElementById('flashcardThemeSelector').value;
+            const cardData = flashcardDatabase[theme];
+            document.getElementById('fc-badge').innerText = theme;
+            document.getElementById('fc-front').innerText = cardData.q;
+            document.getElementById('fc-back').innerText = cardData.a;
+        }
+
+        // AUXILIARES PADRÃO
+        function navigate(sectionId) {
+            document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+            if(sectionId === 'quiz') buildQuizPage();
+            if(sectionId === 'flashcards') loadFlashcardByTheme();
+        }
+
         function buildQuizPage() {
             document.getElementById('quiz-question-area').classList.remove('hidden');
             document.getElementById('quiz-result-area').classList.add('hidden');
-            document.getElementById('quiz-statement').innerHTML = `(Vestibular Nacional) Em relação ao tema <strong>"${currentSearchTopic}"</strong>, analise os critérios técnicos exigidos e assinale a afirmativa cientificamente correta que resolve os parâmetros de exames unificados:`;
-            
-            const optionsBox = document.getElementById('quiz-options');
-            optionsBox.innerHTML = `
-                <button class="w-full text-left p-4 border rounded-xl hover:bg-blue-50" onclick="selectAnswer(this, false)">A) Afirmação incorreta sobre ${currentSearchTopic}. Contém distratores comuns feitos para confundir a análise inicial.</button>
-                <button class="w-full text-left p-4 border rounded-xl hover:bg-blue-50" onclick="selectAnswer(this, true)">B) GABARITO CERTO. Define de maneira perfeita, completa e concisa as características centrais estudadas.</button>
-                <button class="w-full text-left p-4 border rounded-xl hover:bg-blue-50" onclick="selectAnswer(this, false)">C) Proposição falsa. Inverte a ordem lógica operacional e invalida os resultados para ${currentSearchTopic}.</button>
-            `;
-            selectedCorrect = false;
+            document.getElementById('quiz-statement').innerHTML = `Analise a questão prática sobre <strong>"${currentSearchTopic}"</strong>:`;
+            document.getElementById('quiz-options').innerHTML = `
+                <button class="w-full text-left p-4 border rounded-xl hover:bg-blue-50" onclick="selectAnswer(this, false)">A) Alternativa comum incorreta.</button>
+                <button class="w-full text-left p-4 border rounded-xl hover:bg-blue-50" onclick="selectAnswer(this, true)">B) Resposta certa construída pela IA.</button>`;
         }
 
         let selectedCorrect = false;
@@ -394,63 +442,68 @@
         function finishQuiz() {
             document.getElementById('quiz-question-area').classList.add('hidden');
             document.getElementById('quiz-result-area').classList.remove('hidden');
-            const scoreText = document.getElementById('score-text');
-            const correctCount = document.getElementById('correct-count');
-            if(selectedCorrect) {
-                scoreText.innerText = "100%";
-                scoreText.className = "text-5xl font-bold text-green-600";
-                correctCount.innerText = "1";
-            } else {
-                scoreText.innerText = "0%";
-                scoreText.className = "text-5xl font-bold text-red-600";
-                correctCount.innerText = "0";
-            }
-        }
-
-        // DINÂMICA DOS FLASHCARDS POR SELEÇÃO DE TEMA
-        function loadFlashcardByTheme() {
-            const theme = document.getElementById('flashcardThemeSelector').value;
-            const cardData = flashcardDatabase[theme];
-            
-            // Forçar o card a voltar para o lado da frente antes de mudar o texto
-            const inner = document.getElementById('flashcard-inner');
-            inner.classList.remove('rotate-y-180');
-
-            setTimeout(() => {
-                document.getElementById('fc-badge').innerText = theme;
-                document.getElementById('fc-front').innerText = cardData.q;
-                document.getElementById('fc-back').innerText = cardData.a;
-            }, 150);
+            document.getElementById('score-text').innerText = selectedCorrect ? "100%" : "0%";
+            document.getElementById('score-text').className = selectedCorrect ? "text-5xl font-bold text-green-600" : "text-5xl font-bold text-red-600";
         }
 
         function flipCard(cardContainer) {
-            const inner = cardContainer.querySelector('#flashcard-inner');
-            inner.classList.toggle('rotate-y-180');
+            const inner = document.getElementById('flashcard-inner');
+            if(inner) inner.classList.toggle('rotate-y-180');
         }
 
-        // CHAT RESTRITO E COMPARTILHAMENTO
+        function switchTab(tab) {
+            if(tab === 'videos') {
+                document.getElementById('content-videos').classList.remove('hidden');
+                document.getElementById('content-resumos').classList.add('hidden');
+            } else {
+                document.getElementById('content-videos').classList.add('hidden');
+                document.getElementById('content-resumos').classList.remove('hidden');
+            }
+        }
+
+        function renderFriends() {
+            const container = document.getElementById('friends-list-container');
+            container.innerHTML = "";
+            friendsList.forEach(f => {
+                container.innerHTML += `
+                    <div class="bg-white p-4 rounded-xl shadow flex items-center justify-between border">
+                        <div class="flex items-center gap-4">
+                            <div class="w-11 h-11 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold">${f.initial}</div>
+                            <div><h4 class="font-bold text-gray-800">${f.name}</h4><span class="text-xs text-green-500">● ${f.status}</span></div>
+                        </div>
+                        <button onclick="openChat('${f.name}')" class="bg-blue-100 text-blue-600 px-4 py-2 rounded-full text-sm font-bold">Chat</button>
+                    </div>`;
+            });
+        }
+
+        function addNewFriend() {
+            const name = document.getElementById('friendNameInput').value.trim();
+            if(!name) return;
+            friendsList.push({ name: name, status: "Online", initial: name.charAt(0).toUpperCase() });
+            document.getElementById('friendNameInput').value = "";
+            renderFriends();
+        }
+
         function openChat(friendName) {
-            document.getElementById('chat-friend-name').innerText = "Estudo Seguro com " + friendName;
+            document.getElementById('chat-friend-name').innerText = "Estudo com " + friendName;
             document.getElementById('chat-modal').classList.remove('hidden');
         }
 
-        function closeChat() {
-            document.getElementById('chat-modal').classList.add('hidden');
-        }
+        function closeChat() { document.getElementById('chat-modal').classList.add('hidden'); }
 
         function sendChatMsg(msg) {
             const chatBox = document.getElementById('chat-messages');
             const msgElement = document.createElement('div');
-            msgElement.className = "self-end bg-blue-600 text-white p-3 rounded-xl max-w-[85%] text-sm shadow animate-fade-in";
+            msgElement.className = "self-end bg-blue-600 text-white p-3 rounded-xl max-w-[85%] text-sm shadow";
             msgElement.innerText = msg;
             chatBox.appendChild(msgElement);
             chatBox.scrollTop = chatBox.scrollHeight;
         }
 
         function shareCurrentMaterial() {
-            const msg = `📖 COMPARTILHAMENTO: Enviei para você meu Kit de Estudos (Aulas + Resumo Inteligente) sobre: "${currentSearchTopic}". Vamos gabaritar!`;
-            sendChatMsg(msg);
+            sendChatMsg(`📖 COMPARTILHADO: Material de Estudos sobre "${currentSearchTopic}".`);
         }
+        function handleLogin(e){e.preventDefault(); navigate('home');}
     </script>
 </body>
 </html>
