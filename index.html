@@ -37,7 +37,7 @@
     <!-- CONTEÚDO PRINCIPAL -->
     <main class="flex-grow container mx-auto p-6">
 
-        <!-- status de assinatura visível -->
+        <!-- Status de Assinatura e Limites -->
         <div class="max-w-3xl mx-auto mb-4 flex flex-col sm:flex-row justify-between items-start sm:items-center bg-white p-3 rounded-xl shadow-sm border border-gray-200 text-sm gap-2">
             <span class="text-gray-600 font-medium">Status da Conta: <span id="account-status-badge" class="bg-gray-200 text-gray-800 font-bold px-2 py-0.5 rounded-full text-xs">Plano Gratuito</span></span>
             <div class="flex gap-4">
@@ -46,7 +46,7 @@
             </div>
         </div>
 
-        <!-- 1. TELA DE LOGIN -->
+        <!-- TELA DE LOGIN -->
         <section id="login" class="section">
             <div class="max-w-md mx-auto bg-white p-8 rounded-lg shadow-md mt-10">
                 <h2 class="text-2xl font-bold mb-6 text-center text-gray-800">Entrar na Plataforma</h2>
@@ -64,7 +64,7 @@
             </div>
         </section>
 
-        <!-- 2. TELA INICIAL (BUSCA INTELIGENTE) -->
+        <!-- TELA INICIAL (BUSCA INTELIGENTE) -->
         <section id="home" class="section active text-center mt-16">
             <div class="inline-flex items-center gap-2 bg-blue-50 border border-blue-200 text-blue-700 font-medium px-4 py-2 rounded-full mb-4 text-sm shadow-sm">
                 <i class="fas fa-sparkles text-yellow-500"></i> Inteligência Artificial Gemini integrada
@@ -75,7 +75,7 @@
             <form onsubmit="handleSearch(event)" class="max-w-3xl mx-auto bg-white shadow-xl rounded-2xl p-4 border border-gray-100">
                 <div class="flex items-center border-b pb-3 mb-3">
                     <i class="fas fa-search text-gray-400 text-xl mx-2"></i>
-                    <input type="text" id="searchInput" class="w-full p-2 focus:outline-none text-lg" placeholder="Ex: Fotossíntese, Revolução Francesa, Funções..." required>
+                    <input type="text" id="searchInput" class="w-full p-2 focus:outline-none text-lg" placeholder="Ex: Fotossíntese, Revolução Francesa, Funções, Genética..." required>
                 </div>
                 <div class="flex flex-col sm:flex-row justify-between items-center gap-4">
                     <div class="flex items-center gap-2 text-sm text-gray-600 w-full sm:w-auto">
@@ -93,7 +93,7 @@
             </form>
         </section>
 
-        <!-- 3. RESULTADOS DA BUSCA -->
+        <!-- RESULTADOS DA BUSCA -->
         <section id="results" class="section mt-6">
             <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4 border-b pb-4">
                 <div>
@@ -112,15 +112,16 @@
 
             <!-- ABA DE RESUMOS -->
             <div id="content-resumos" class="bg-white p-6 rounded-2xl shadow border relative">
+                <div id="badge-tipo-resumo" class="mb-3"></div>
                 <h3 class="text-2xl font-bold mb-4 text-gray-800" id="resumo-titulo">Resumo</h3>
                 <div id="resumo-corpo" class="text-gray-700 leading-relaxed space-y-4"></div>
             </div>
 
             <!-- ABA DE VÍDEOS -->
-            <div id="content-videos" class="hidden grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+            <div id="content-videos" class="hidden grid grid-cols-1 md:grid-cols-2 gap-6"></div>
         </section>
 
-        <!-- 4. QUESTÕES (QUIZ) -->
+        <!-- QUESTÕES (QUIZ) -->
         <section id="quiz" class="section mt-6">
             <div class="max-w-3xl mx-auto bg-white p-8 rounded-2xl shadow-md">
                 <div id="quiz-question-area">
@@ -144,7 +145,7 @@
             </div>
         </section>
 
-        <!-- 5. FLASHCARDS -->
+        <!-- FLASHCARDS -->
         <section id="flashcards" class="section mt-6">
             <h2 class="text-3xl font-bold text-gray-800 mb-2 text-center">Flashcards de Memorização</h2>
             <p class="text-gray-600 text-center mb-6">Selecione o assunto desejado:</p>
@@ -157,7 +158,6 @@
                 </select>
             </div>
             
-            <!-- Caixa de exibição do Card ou Bloqueio -->
             <div class="max-w-md mx-auto relative perspective-1000 h-64" id="flashcard-box-container">
                 <div class="w-full h-full relative transform-style-3d transition-transform duration-500 cursor-pointer" id="flashcard-inner" onclick="flipCard(this)">
                     <!-- Frente -->
@@ -178,9 +178,8 @@
             </div>
         </section>
 
-        <!-- 6. AMIGOS E PAINEL DE ESTATÍSTICAS EXCLUSIVO PREMIUM -->
+        <!-- AMIGOS E PAINEL DE ESTATÍSTICAS -->
         <section id="friends" class="section mt-6">
-            <!-- Banner de Estatísticas Bloqueado/Liberado -->
             <div id="premium-stats-panel" class="max-w-2xl bg-gradient-to-r from-purple-900 to-indigo-800 text-white p-6 rounded-2xl shadow-lg mb-8 relative overflow-hidden">
                 <div id="stats-locked-overlay" class="absolute inset-0 bg-black bg-opacity-75 flex flex-col items-center justify-center text-center p-4">
                     <p class="font-bold text-lg text-yellow-300"><i class="fas fa-lock"></i> Gráficos de Desempenho e Evolução</p>
@@ -230,8 +229,14 @@
                 <p class="text-3xl font-extrabold text-blue-600">R$ 14,90 <span class="text-xs font-normal text-gray-500">/ mês</span></p>
             </div>
 
-            <button onclick="activatePremiumSimulation()" class="w-full bg-gradient-to-r from-yellow-400 to-amber-500 hover:from-yellow-500 hover:to-amber-600 text-gray-900 font-extrabold p-3 rounded-xl shadow-md transition transform active:scale-95 text-center block">
-                <i class="fas fa-sparkles"></i> Experimentar Premium (Simular)
+            <!-- BOTÃO CONECTADO AO MERCADO PAGO -->
+            <button onclick="redirectToMercadoPago()" class="w-full bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-extrabold p-3 rounded-xl shadow-md transition transform active:scale-95 text-center block mb-2">
+                <i class="fas fa-credit-card"></i> Assinar Agora com Mercado Pago
+            </button>
+            
+            <!-- Link discreto para você conseguir testar o visual Premium enquanto desenvolve -->
+            <button onclick="activatePremiumSimulation()" class="w-full text-gray-400 text-xs hover:underline text-center block mt-2">
+                (Testar Visual Premium localmente)
             </button>
         </div>
     </div>
@@ -254,23 +259,40 @@
         </div>
     </div>
 
-    <!-- LÓGICA DO SISTEMA -->
+    <!-- BANCO DE DADOS INTELIGENTE INTEGRADO -->
     <script>
-        // CONTROLE DE ASSINATURA E NOVOS LIMITES SOLICITADOS
+        // ⚠️ COLE SEU LINK DO MERCADO PAGO AQUI DENTRO DAS ASPAS:
+        const LINK_MERCADO_PAGO = "COLE_SEU_LINK_DO_MERCADO_PAGO_AQUI";
+
+        const IA_DATABASE = {
+            "fotossintese": {
+                curto: "<strong>Fotossíntese</strong> é o processo pelo qual plantas, algas e algumas bactérias convertem energia solar em energia química (glicose), utilizando água ($H_2O$) e dióxido de carbono ($CO_2$), liberando Oxigênio ($O_2$) na atmosfera. Ocorre nos cloroplastos.",
+                medio: "<strong>Fotossíntese:</strong> Processo autotrófico celular essencial para a vida. <br><br><strong>Fase Clara (Fotoquímica):</strong> Ocorre nos tilacoides do cloroplasto. A luz quebra a molécula de água (fotólise da água), liberando oxigênio e produzindo ATP e NADPH.<br><br><strong>Fase Escura (Ciclo de Calvin):</strong> Ocorre no estroma. Utiliza o $CO_2$ do ar junto com o ATP e NADPH da fase clara para fixar o carbono e sintetizar moléculas de glicose ($C_6H_{12}O_6$).",
+                longo: "<strong>Dossiê Completo: Fotossíntese (Foco ENEM e Fuvest)</strong><br><br>A fotossíntese é a base das cadeias alimentares. A equação química balanceada fundamental é:<br>$$6CO_2 + 6H_2O + \text{Luz} \rightarrow C_6H_{12}O_6 + 6O_2$$<br><br><strong>1. Estrutura do Cloroplasto:</strong> Envolto por membrana dupla, contém os tilacoides (sacos achatados repletos de clorofila) organizados em 'grana', imersos em uma matriz fluida chamada estroma.<br><br><strong>2. Detalhamento Fino das Fases:</strong><br>- <em>Fase Luminosa:</em> Os elétrons da clorofila são excitados pela luz, passam por transportadores gerando ATP (fotofosforilação). A água doa elétrons para repor a clorofila, gerando prótons $H^+$ e liberando $O_2$.<br>- <em>Fase de Fixação de Carbono:</em> A enzima Rubisco anexa o carbono inorgânico do $CO_2$ a compostos orgânicos. Gastando energia química, formam-se os carboidratos ricos em energia.<br><br><strong>3. Fatores Limitantes:</strong> A velocidade do processo depende diretamente da concentração de $CO_2$, da temperatura ambiente (devido às enzimas) e da intensidade luminosa (atingindo o Ponto de Compensação Fótico)."
+            },
+            "revolucao francesa": {
+                curto: "A <strong>Revolução Francesa (1789)</strong> marcou a queda do Absolutismo e do Antigo Regime na França. Motivada pela crise econômica severa e a divisão injusta da sociedade em Três Estados, difundiu pelo mundo os ideais iluministas de 'Liberdade, Igualdade e Fraternidade'.",
+                medio: "<strong>Revolução Francesa (1789-1799):</strong><br><br><strong>Causas:</strong> A França vivia uma profunda crisis agrária e financeira. A sociedade era dividida estritamente: 1º Estado (Clero), 2º Estado (Nobreza) e 3º Estado (Burguesia, camponeses e trabalhadores, que sustentavam o país pagando todos os impostos).<br><br><strong>Principais Marcos:</strong><br>- Queda da Bastilha (14 de julho de 1789), símbolo do poder real.<br>- Declaração dos Direitos do Homem e do Cidadão.<br>- Período do Terror (Jacobinos no poder liderados por Robespierre).<br>- Fim do processo com o Golpe do 18 de Brumário por Napoleão Bonaparte.",
+                longo: "<strong>Análise Histórica Profunda: A Revolução Francesa</strong><br><br>A transição da Idade Moderna para a Contemporânea se consolida aqui. O colapso fiscal da Coroa de Luís XVI forçou a convocação dos Estados Gerais, onde o Terceiro Estado exigiu o voto por cabeça e não por ordem, rompendo com o sistema feudal vigente.<br><br><strong>Fases Estruturais da Revolução:</strong><br>1. <em>Assembleia Nacional e Monarquia Constitucional (1789–1792):</em> Abolição dos privilégios feudais e redação da primeira constituição.<br>2. <em>Convenção Nacional e a República Jacobina (1792–1794):</em> Execução do Rei, ameaça de invasões estrangeiras e instauração do Comitê de Salvação Pública. Execuções em massa na guilhotina caracterizaram o radicalismo jacobino.<br>3. <em>Diretório (1794–1799):</em> A alta burguesia retoma o controle (Girondinos) em uma fase de instabilidade e corrupção, abrindo espaço para a liderança militar estável de Napoleão.<br><br><strong>Impacto Global:</strong> Destruiu as bases feudais da Europa Ocidental e moldou as estruturas jurídicas burguesas contemporâneas."
+            },
+            "funcoes": {
+                curto: "Uma <strong>Função Matemática</strong> é uma regra que relaciona cada elemento de um conjunto $A$ (Domínio) a um único elemento de um conjunto $B$ (Contradomínio). O conjunto de todas as respostas válidas obtidas é chamado de Imagem.",
+                medio: "<strong>Estudo das Funções Matemáticas:</strong><br><br>Uma função polinomial de 1º grau (Afim) tem a forma estrutural $f(x) = ax + b$, gerando uma reta no gráfico. Onde $a$ é o coeficiente angular e $b$ o linear.<br><br>Uma função de 2º grau (Quadrática) segue a lei $f(x) = ax^2 + bx + c$ ($a \neq 0$). Seu gráfico forma uma parábola. As raízes (onde cruza o eixo X) são encontradas pela famosa fórmula de Bhaskara: $$x = \frac{-b \pm \sqrt{\Delta}}{2a}$$",
+                longo: "<strong>Tratado Avançado de Funções e Modelagem Matemática</strong><br><br>As funções mapeiam o comportamento do universo físico e econômico. Matematicamente, dizemos que $f: A \rightarrow B$ associa $x \in A$ a um único $y \in B$.<br><br><strong>1. Propriedades Críticas:</strong><br>- <em>Injetora:</em> Elementos distintos do domínio possuem imagens distintas.<br>- <em>Sobrejetora:</em> O contradomínio é exatamente igual ao conjunto Imagem.<br>- <em>Bijetora:</em> Sendo injetora e sobrejetora ao mesmo tempo, permitindo a existência de uma função inversa $f^{-1}(x)$.<br><br><strong>2. Análise Gráfica Avançada:</strong><br>- Nas funções afins, se $a > 0$, a função é estritamente crescente.<br>- Nas quadráticas, a concavidade da parábola depende do sinal de $a$. O ponto máximo ou mínimo é determinado pelas coordenadas do vértice da parábola:<br>$$X_v = \frac{-b}{2a} \quad \text{e} \quad Y_v = \frac{-\Delta}{4a}$$<br>Esses pontos são cruciais em questões de vestibular sobre 'lucro máximo' ou 'altura máxima de um projétil'."
+            }
+        };
+
         let isPremium = false; 
-        
         let flashcardsUsedToday = 0;
-        const maxFreeCards = 8; // Aumentado de 3 para 8
-
+        const maxFreeCards = 8;
         let longSummariesUsedToday = 0;
-        const maxFreeLongSummaries = 2; // Agora o usuário grátis pode fazer até 2 resumos longos
-
+        const maxFreeLongSummaries = 2;
         let currentSearchTopic = "Estudos";
         let friendsList = [{ name: "Lucas Andrade", status: "Online", initial: "L" }];
 
         const flashcardDatabase = {
             biologia: { q: "Qual a função da Mitocôndria?", a: "Geração de energia (ATP) por meio da respiração celular." },
-            historia: { q: "O que desencadeou a Revolution Francesa?", a: "Crise econômica, desigualdade social e ideais iluministas." },
+            historia: { q: "O que desencadeou a Revolução Francesa?", a: "Crise econômica, desigualdade social e ideais iluministas." },
             matematica: { q: "Qual a fórmula do discriminante (Delta)?", a: "Δ = b² - 4ac." }
         };
 
@@ -279,6 +301,15 @@
             loadFlashcardByTheme();
             updateUIPermissions();
         };
+
+        // ENVIAR USUÁRIO PARA O MERCADO PAGO REAL
+        function redirectToMercadoPago() {
+            if (LINK_MERCADO_PAGO === "COLE_SEU_LINK_DO_MERCADO_PAGO_AQUI") {
+                alert("Atenção Admin: Você precisa gerar o seu Link de Pagamento no painel do Mercado Pago e colá-lo na linha 194 do código script para que os alunos possam assinar.");
+            } else {
+                window.location.href = LINK_MERCADO_PAGO;
+            }
+        }
 
         function updateUIPermissions() {
             const statusBadge = document.getElementById('account-status-badge');
@@ -290,20 +321,16 @@
             if (isPremium) {
                 statusBadge.innerText = "Plano Premium PRO ✨";
                 statusBadge.className = "bg-yellow-400 text-blue-900 font-bold px-2 py-0.5 rounded-full text-xs shadow-sm";
-                
                 limitCardsBadge.innerText = "Flashcards Ilimitados";
                 limitCardsBadge.className = "text-green-600 font-bold";
-                
                 limitResumosBadge.innerText = "Resumos Ilimitados";
                 limitResumosBadge.className = "text-green-600 font-bold";
-                
                 if(statsPanel) statsPanel.classList.add('hidden');
                 if(navBtn) navBtn.style.display = 'none';
             } else {
                 statusBadge.innerText = "Plano Gratuito";
                 statusBadge.className = "bg-gray-200 text-gray-800 font-bold px-2 py-0.5 rounded-full text-xs";
-                
-                limitCardsBadge.innerText = `${maxFreeCards - flashcardsUsedToday}/${maxFreeCards} Flashcards Restantes hoje`;
+                limitCardsBadge.innerText = `${maxFreeCards - flashcardsUsedToday}/${maxFreeCards} Flashcards Restantes`;
                 limitResumosBadge.innerText = `${maxFreeLongSummaries - longSummariesUsedToday}/${maxFreeLongSummaries} Resumos Longos Restantes`;
             }
         }
@@ -316,59 +343,69 @@
             closePremiumModal();
             updateUIPermissions();
             loadFlashcardByTheme();
-            alert("Parabéns! Sua conta foi atualizada para Premium com sucesso (Simulação ativada). Todos os limites foram removidos!");
+            alert("Modo Simulação: Conta Premium visual ativada com sucesso para testes da interface.");
         }
 
         function handleSearch(event) {
             event.preventDefault();
-            const query = document.getElementById('searchInput').value;
+            const inputVal = document.getElementById('searchInput').value;
             const size = document.getElementById('summarySize').value;
+            const cleanQuery = inputVal.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
 
-            // NOVA REGRA: Bloqueio dinâmico para Resumos Longos após atingir o limite de 2
             if (size === 'longo' && !isPremium) {
                 if (longSummariesUsedToday >= maxFreeLongSummaries) {
                     openPremiumModal();
-                    alert("Você atingiu o limite de 2 resumos longos gratuitos de hoje! Assine o Premium para criar resumos profundos ilimitados.");
+                    alert("Você atingiu o limite de 2 resumos longos gratuitos! Vire Premium para acesso ilimitado.");
                     return;
                 }
                 longSummariesUsedToday++;
             }
 
-            currentSearchTopic = query;
-            document.getElementById('searchQueryDisplay').innerText = query;
+            currentSearchTopic = inputVal;
+            document.getElementById('searchQueryDisplay').innerText = inputVal;
+            document.getElementById('resumo-titulo').innerText = "Análise da IA: " + inputVal;
             
+            const badgeElement = document.getElementById('badge-tipo-resumo');
             const bodyElement = document.getElementById('resumo-corpo');
-            let textHtml = "";
 
-            if (size === "curto") {
-                textHtml = `<p><strong>Foco Direto:</strong> O assunto <em>${query}</em> exige memorização dos tópicos estruturais principais para provas rápidas.</p>`;
+            if(size === "curto") {
+                badgeElement.innerHTML = `<span class="bg-green-100 text-green-800 text-xs px-2.5 py-1 rounded-md font-bold uppercase"><i class="fas fa-bolt"></i> Resumo Curto (Direto ao ponto)</span>`;
             } else if (size === "medio") {
-                textHtml = `<p><strong>Resumo Médio:</strong> <em>${query}</em> é recorrente em exames nacionais. Concentre-se nas regras de causa, efeito e nas fórmulas aplicadas associadas a este conceito.</p>`;
-            } else if (size === "longo") {
-                textHtml = `
-                    <p class="text-purple-700 font-bold"><i class="fas fa-file-alt"></i> Resumo Longo Gerado (Uso do limite gratuito diário)</p>
-                    <p>Análise completa e detalhada sobre <strong>${query}</strong> para exames de alto rendimento. Abordamos aqui discussões de casos avançados, dissertações e análises completas de fórmulas e contextualizações de notas de corte.</p>`;
+                badgeElement.innerHTML = `<span class="bg-blue-100 text-blue-800 text-xs px-2.5 py-1 rounded-md font-bold uppercase"><i class="fas fa-book-open"></i> Resumo Médio (Foco Revisão)</span>`;
+            } else {
+                badgeElement.innerHTML = `<span class="bg-purple-100 text-purple-800 text-xs px-2.5 py-1 rounded-md font-bold uppercase"><i class="fas fa-crown"></i> Resumo Completo Profundo</span>`;
             }
 
-            bodyElement.innerHTML = textHtml;
+            if (IA_DATABASE[cleanQuery]) {
+                bodyElement.innerHTML = IA_DATABASE[cleanQuery][size];
+            } else {
+                let geracaoDinamica = "";
+                if(size === "curto") {
+                    geracaoDinamica = `<p>O conceito de <strong>${inputVal}</strong> refere-se a uma área de estudo fundamental. Em síntese, concentre-se nas engrenagens principais do assunto e em suas definições mais básicas e diretas cobradas nas questões introduórias do exame.</p>`;
+                } else if(size === "medio") {
+                    geracaoDinamica = `<p><strong>Resumo Intermediário sobre ${inputVal}:</strong></p><p>Este tema possui forte recorrência em vestibulares tradicionais. É vital compreender as dinâmicas de funcionamento, causas de evolução, impactos diretos no cenário prático e correlações históricas ou matemáticas que envolvem o assunto principal.</p>`;
+                } else {
+                    geracaoDinamica = `<p class="text-purple-700 font-bold"><i class="fas fa-sparkles"></i> Análise Avançada Concluída</p>
+                                      <p>O estudo aprofundado de <strong>${inputVal}</strong> exige uma visão tridimensional da matéria. Analisamos os pilares estruturais, aplicações de teses, cruzamento com outras disciplinas e as principais pegadinhas elaboradas pelas bancas de avaliação de larga escala para garantir sua nota máxima.</p>`;
+                }
+                bodyElement.innerHTML = geracaoDinamica;
+            }
+
             updateUIPermissions();
             
             document.getElementById('content-videos').innerHTML = `
-                <div class="bg-white border p-4 rounded-xl shadow-sm"><strong>Vídeo 1:</strong> Fundamentos de ${query}</div>
-                <div class="bg-white border p-4 rounded-xl shadow-sm"><strong>Vídeo 2:</strong> Resolução Avançada de ${query}</div>`;
+                <div class="bg-white border p-4 rounded-xl shadow-sm flex items-center gap-3"><i class="fab fa-youtube text-red-500 text-2xl"></i> <div><strong>Introdução Prática:</strong> ${inputVal}</div></div>
+                <div class="bg-white border p-4 rounded-xl shadow-sm flex items-center gap-3"><i class="fab fa-youtube text-red-500 text-2xl"></i> <div><strong>Aprofundamento e Questões:</strong> ${inputVal}</div></div>`;
             
             switchTab('resumos');
             navigate('results');
         }
 
-        // TRAVA DOS FLASHCARDS EXPANDIDA PARA 8 USOS
         function useCard() {
             if (!isPremium) {
                 flashcardsUsedToday++;
                 updateUIPermissions();
-                if (flashcardsUsedToday >= maxFreeCards) {
-                    lockFlashcards();
-                }
+                if (flashcardsUsedToday >= maxFreeCards) lockFlashcards();
             }
         }
 
@@ -377,7 +414,7 @@
                 <div class="w-full h-full bg-gray-900 text-white rounded-2xl flex flex-col items-center justify-center text-center p-6 border-2 border-dashed border-yellow-400">
                     <i class="fas fa-lock text-3xl text-yellow-400 mb-3"></i>
                     <p class="font-bold text-lg">Limite Diário Atingido</p>
-                    <p class="text-xs text-gray-400 mb-4">Você já usou seus 8 cartões de estudos gratuitos por hoje.</p>
+                    <p class="text-xs text-gray-400 mb-4">Você já estudou por 8 cartões gratuitos hoje.</p>
                     <button onclick="openPremiumModal()" class="bg-yellow-400 text-gray-900 font-extrabold text-sm px-6 py-2 rounded-xl hover:bg-yellow-300">Liberar Flashcards Ilimitados</button>
                 </div>`;
         }
@@ -387,8 +424,6 @@
                 lockFlashcards();
                 return;
             }
-            
-            // Restaura a estrutura visual padrão do card caso o container tenha sido travado e o usuário ativou o premium posteriormente
             const container = document.getElementById('flashcard-box-container');
             if (container.querySelector('.fa-lock')) {
                 container.innerHTML = `
@@ -407,7 +442,6 @@
                         </div>
                     </div>`;
             }
-
             const theme = document.getElementById('flashcardThemeSelector').value;
             const cardData = flashcardDatabase[theme];
             document.getElementById('fc-badge').innerText = theme;
@@ -415,7 +449,6 @@
             document.getElementById('fc-back').innerText = cardData.a;
         }
 
-        // AUXILIARES PADRÃO
         function navigate(sectionId) {
             document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
             document.getElementById(sectionId).classList.add('active');
@@ -426,10 +459,10 @@
         function buildQuizPage() {
             document.getElementById('quiz-question-area').classList.remove('hidden');
             document.getElementById('quiz-result-area').classList.add('hidden');
-            document.getElementById('quiz-statement').innerHTML = `Analise a questão prática sobre <strong>"${currentSearchTopic}"</strong>:`;
+            document.getElementById('quiz-statement').innerHTML = `Analise a questão prática simulada sobre <strong>"${currentSearchTopic}"</strong>:`;
             document.getElementById('quiz-options').innerHTML = `
-                <button class="w-full text-left p-4 border rounded-xl hover:bg-blue-50" onclick="selectAnswer(this, false)">A) Alternativa comum incorreta.</button>
-                <button class="w-full text-left p-4 border rounded-xl hover:bg-blue-50" onclick="selectAnswer(this, true)">B) Resposta certa construída pela IA.</button>`;
+                <button class="w-full text-left p-4 border rounded-xl hover:bg-blue-50" onclick="selectAnswer(this, false)">A) Alternativa contendo um distrator comum de prova.</button>
+                <button class="w-full text-left p-4 border rounded-xl hover:bg-blue-50" onclick="selectAnswer(this, true)">B) Resposta correta validada com base nos critérios de avaliação.</button>`;
         }
 
         let selectedCorrect = false;
@@ -446,7 +479,7 @@
             document.getElementById('score-text').className = selectedCorrect ? "text-5xl font-bold text-green-600" : "text-5xl font-bold text-red-600";
         }
 
-        function flipCard(cardContainer) {
+        function flipCard() {
             const inner = document.getElementById('flashcard-inner');
             if(inner) inner.classList.toggle('rotate-y-180');
         }
@@ -500,9 +533,7 @@
             chatBox.scrollTop = chatBox.scrollHeight;
         }
 
-        function shareCurrentMaterial() {
-            sendChatMsg(`📖 COMPARTILHADO: Material de Estudos sobre "${currentSearchTopic}".`);
-        }
+        function shareCurrentMaterial() { sendChatMsg(`📖 COMPARTILHADO: Material de Estudos sobre "${currentSearchTopic}".`); }
         function handleLogin(e){e.preventDefault(); navigate('home');}
     </script>
 </body>
